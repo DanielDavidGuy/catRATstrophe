@@ -152,4 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5654902c31b243459164d2fb27b13da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resource
-  resourcesAvailable: 1
+  capacity: 3
+  material: 0
+  materialPerHit: 1
+  refreshTime: 5

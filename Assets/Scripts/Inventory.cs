@@ -4,11 +4,12 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    [SerializeField] public static Dictionary<String, int> inventory;
+    [SerializeField] public static Dictionary<Material, int> inventory;
 
     void Start()
     {
-        inventory = new Dictionary<string, int>();
-        inventory.Add("yarn", 0);
+        inventory = new Dictionary<Material, int>();
+        foreach (Material material in Enum.GetValues(typeof(Material)))
+            inventory.Add(material, 0);
     }
 }

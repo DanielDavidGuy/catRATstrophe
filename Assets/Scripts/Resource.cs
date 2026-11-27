@@ -2,17 +2,31 @@ using System.Collections;
 using UnityEngine;
 
 public class Resource : LevelElement {
-    public int resourcesAvailable;
-	
-    void Start() {
-        resourcesAvailable = 1;
+    [SerializeField] private int capacity;
+    [SerializeField] private Material material;
+    [SerializeField] private int materialPerHit;
+    [SerializeField] private float refreshTime;
+    private int materialsLeft;
+
+    void Start()
+    {
+        materialsLeft = capacity;
     }
 
-    public IEnumerator mine()
+    public bool hasMaterials()
     {
-		Inventory.inventory["yarn"] += resourcesAvailable;
-		resourcesAvailable = 0;
-		yield return new WaitForSeconds(5);
-		resourcesAvailable = 1;
+        return materialsLeft > 0;
+    }
+
+    public void mine()
+    {
+		Inventory.inventory[material] += materialPerHit;
+        if (--materialsLeft <= 0) StartCoroutine(refreshResources());
+    }
+
+    public IEnumerator refreshResources()
+    {
+		yield return new WaitForSeconds(refreshTime);
+		materialsLeft = capacity;
     }
 }

@@ -113,6 +113,9 @@ MonoBehaviour:
   shootingSpeed: 1
   reloadTime: 1
   shootForce: 10
+  cost:
+  - key: 0
+    value: 2
 --- !u!50 &2474025088226645393
 Rigidbody2D:
   serializedVersion: 5

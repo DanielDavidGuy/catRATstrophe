@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +11,11 @@ public class ResourceUI : MonoBehaviour {
     }
 
     void Update() {
-        displayText.text = "Yarn: " + Inventory.inventory["yarn"].ToString();
+        List<String> texts = new List<string>();
+        foreach (KeyValuePair<Material, int> material in Inventory.inventory)
+        {
+            texts.Add(material.Key.ToString() + ": " + material.Value.ToString());
+        }
+        displayText.text = string.Join("\n", texts);
     }
 }

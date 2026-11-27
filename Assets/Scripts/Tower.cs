@@ -6,6 +6,7 @@ public class Tower : LevelElement {
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] private int health, damage;
     [SerializeField] private float shootingSpeed, reloadTime, shootForce;
+	[SerializeField] private Dictionary<Material, int> cost;
     private bool canShoot;
 	private Vector2 lookDirection;
 	private Enemy2D target;
@@ -48,5 +49,10 @@ public class Tower : LevelElement {
 		canShoot = false;
 		yield return new WaitForSeconds(reloadTime);
 		canShoot = true;
+	}
+
+	public Dictionary<Material, int> getCost()
+	{
+		return cost;
 	}
 }

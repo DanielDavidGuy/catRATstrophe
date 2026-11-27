@@ -2,12 +2,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 
 public class TowerPlacer : MonoBehaviour
 {
     [SerializeField] private Tower towerPrefab;
     [SerializeField] private TileSelector tileSelector;
-	[SerializeField] private int startingResourceCount;
+    [Range(0,100)]
+	[SerializeField] private int scrapPercentage;
     private PlayerInput input;
     private InputAction placeAction;
 
@@ -32,28 +34,35 @@ public class TowerPlacer : MonoBehaviour
         if (!placeAction.WasPerformedThisFrame()) return;
         Tile tile = tileSelector.selectedTile;
         if (tile == null) return;
-        if (tile.hasElement()) {
-			if (tile.getElement() is Resource resource) {
-				if (resource.resourcesAvailable > 0) {
-					StartCoroutine(resource.mine());
-				}
-			} else {
-				removeTower(tile);
-			}
-			
-		} else {
-			placeTower(tile);
-		} //else
-			//Flyaway text "Not enough resources!"
+        switch (tile.getElement()) {
+            case Resource resource when resource.hasMaterials():
+                resource.mine();
+                break;
+            case Tower tower:
+                removeTower(tile, tower);
+                break;
+            case null:
+                placeTower(tile);
+                break;
+        }
     }
 
     private void placeTower(Tile tile) {
-        if (Inventory.inventory["yarn"] <= 0) return;
+        if (!canAfford(towerPrefab)) return;
         tile.placeElement(towerPrefab);
-		Inventory.inventory["yarn"]--;
+        foreach (KeyValuePair<Material, int> cost in towerPrefab.getCost())
+            Inventory.inventory[cost.Key] -= cost.Value;
     }
-    private void removeTower(Tile tile) {
+
+    private bool canAfford(Tower tower) {
+        foreach (KeyValuePair<Material, int> cost in tower.getCost())
+            if (Inventory.inventory[cost.Key] < cost.Value) return false;
+        return true;
+    }
+
+    private void removeTower(Tile tile, Tower tower) {
+        foreach (KeyValuePair<Material, int> cost in tower.getCost())
+            Inventory.inventory[cost.Key] += Mathf.FloorToInt(cost.Value * scrapPercentage * 0.01f);
         tile.destroyElement();
-		Inventory.inventory["yarn"]++;
     }
 }

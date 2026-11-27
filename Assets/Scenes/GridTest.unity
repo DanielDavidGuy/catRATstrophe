@@ -3047,7 +3047,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -11245,6 +11245,7 @@ GameObject:
   - component: {fileID: 1865965757}
   - component: {fileID: 1865965761}
   - component: {fileID: 1865965762}
+  - component: {fileID: 1865965763}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -11421,6 +11422,19 @@ MonoBehaviour:
   towerPrefab: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
   tileSelector: {fileID: 1058468232}
   startingResourceCount: 1
+  scrapPercentage: 50
+--- !u!114 &1865965763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865965756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adc19530b0efe458086d6f38cd3a318c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1878024821
 PrefabInstance:
   m_ObjectHideFlags: 0
