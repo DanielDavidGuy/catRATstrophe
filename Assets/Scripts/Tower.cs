@@ -6,6 +6,7 @@ public class Tower : LevelElement {
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] private int health, damage;
     [SerializeField] private float shootingSpeed, reloadTime, shootForce;
+    [SerializeField] private List<float> shootingAngles;
 	[SerializeField] private Dictionary<Material, int> cost;
     private bool canShoot;
 	private Vector2 lookDirection;
@@ -13,6 +14,7 @@ public class Tower : LevelElement {
 
     void Start() {
         canShoot = true;
+		shootingAngles.Add(0);
     }
 
     void FixedUpdate() {
@@ -43,9 +45,14 @@ public class Tower : LevelElement {
 	}
 
     protected virtual IEnumerator Shoot(Vector2 shootDirection,float shootForce){
-		Bullet newBullet = Instantiate(bulletPrefab,transform.position,Quaternion.identity);
-		newBullet.setTarget("Enemy",shootDirection,shootForce);
-		newBullet.setDamage(damage);
+		foreach (float angle in shootingAngles)
+		{
+			Bullet newBullet = Instantiate(bulletPrefab,transform.position,Quaternion.identity);
+			Vector2 thisShootDirection = Quaternion.Euler(0, 0, angle) * shootDirection;
+			newBullet.setTarget("Enemy",thisShootDirection,shootForce);
+			newBullet.setDamage(damage);
+		}
+		
 		canShoot = false;
 		yield return new WaitForSeconds(reloadTime);
 		canShoot = true;
