@@ -155,7 +155,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 3
   moveSpeed: 1
-  targetTile: {x: 4, y: 2, z: 0}
+  targets:
+  - type: 0
+    tile: {x: 4, y: 2, z: 0}
+    gameObject: {fileID: 0}
   targetThreshold: 0.1
 --- !u!50 &8774169954510504578
 Rigidbody2D:

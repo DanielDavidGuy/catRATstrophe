@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
-using UnityEngine.Tilemaps;
 
 public class Enemy2D : MonoBehaviour
 {
@@ -11,11 +10,39 @@ public class Enemy2D : MonoBehaviour
     protected Rigidbody2D rb;
 
     private Pathfinder pathfinder;
-    [SerializeField] private Vector3Int targetTile;
+    [SerializeField] private List<TargetEntry> targets = new List<TargetEntry>();
     private List<Vector3> path;
     private int currentPathIndex;
     [SerializeField] private float targetThreshold = 2.0f;
     private GridManager grid;
+    private Vector3Int lastTargetCell;
+    private bool hasLastTargetCell;
+
+    private enum TargetType
+    {
+        Tile,
+        GameObject
+    }
+
+    [Serializable]
+    private class TargetEntry
+    {
+        public TargetType type;
+        public Vector3Int tile;
+        public GameObject gameObject;
+
+        public TargetEntry(Vector3Int tile)
+        {
+            type = TargetType.Tile;
+            this.tile = tile;
+        }
+
+        public TargetEntry(GameObject gameObject)
+        {
+            type = TargetType.GameObject;
+            this.gameObject = gameObject;
+        }
+    }
 
     void Awake()
     {
@@ -29,7 +56,43 @@ public class Enemy2D : MonoBehaviour
     {
         currentHealth = health;
         rb = GetComponent<Rigidbody2D>();
+
+        GameObject baseObject = GameObject.FindGameObjectWithTag("Base");
+        if (baseObject != null)
+        {
+            Vector3Int baseCell = grid.WorldToCell(baseObject.transform.position);
+            PushTarget(baseCell);
+        }
+
         RecalculatePath();
+    }
+
+    public void PushTarget(Vector3Int tile)
+    {
+        targets.Add(new TargetEntry(tile));
+        RecalculatePath();
+    }
+
+    public void PushTarget(GameObject gameObject)
+    {
+        if (gameObject == null)
+        {
+            Debug.LogWarning("Cannot push a null GameObject target.", this);
+            return;
+        }
+
+        targets.Add(new TargetEntry(gameObject));
+        RecalculatePath();
+    }
+
+    public bool PopTarget()
+    {
+        if (targets.Count == 0)
+            return false;
+
+        targets.RemoveAt(targets.Count - 1);
+        RecalculatePath();
+        return true;
     }
 
     public void setDirection(Vector3 dir)
@@ -39,6 +102,25 @@ public class Enemy2D : MonoBehaviour
 
     void FixedUpdate()
     {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
+            if (distanceToPlayer < 3f)
+            {
+                PushTarget(player);
+            }
+            else
+            {
+                if (targets.Count > 0 && targets[targets.Count - 1].type == TargetType.GameObject && targets[targets.Count - 1].gameObject == player)
+                {
+                    PopTarget();
+                }
+            }
+        }
+
+        UpdateMovingTargetPath();
+
         if (path == null || currentPathIndex >= path.Count)
         {
             rb.linearVelocity = Vector2.zero;
@@ -90,6 +172,27 @@ public class Enemy2D : MonoBehaviour
         }
     }
 
+    private void UpdateMovingTargetPath()
+    {
+        if (targets.Count == 0 || grid == null)
+            return;
+
+        TargetEntry target = targets[targets.Count - 1];
+        if (target.type != TargetType.GameObject)
+            return;
+
+        if (target.gameObject == null)
+        {
+            if (path != null)
+                RecalculatePath();
+            return;
+        }
+
+        Vector3Int targetCell = grid.WorldToCell(target.gameObject.transform.position);
+        if (!hasLastTargetCell || targetCell != lastTargetCell)
+            RecalculatePath();
+    }
+
     public void TakeDamage(float damageAmount)
     {
         currentHealth -= damageAmount;
@@ -103,7 +206,12 @@ public class Enemy2D : MonoBehaviour
 
     public void RecalculatePath()
     {
-        if (targetTile == null) return;
+        path = null;
+        currentPathIndex = 0;
+        hasLastTargetCell = false;
+
+        if (targets.Count == 0)
+            return;
 
         if (pathfinder == null)
         {
@@ -117,12 +225,30 @@ public class Enemy2D : MonoBehaviour
             return;
         }
 
+        TargetEntry target = targets[targets.Count - 1];
+        Vector3 targetPosition;
+        if (target.type == TargetType.Tile)
+        {
+            targetPosition = grid.CellToWorldCenter(target.tile);
+        }
+        else
+        {
+            if (target.gameObject == null)
+            {
+                Debug.LogWarning("The top GameObject target no longer exists.", this);
+                return;
+            }
+
+            targetPosition = target.gameObject.transform.position;
+        }
+
+        lastTargetCell = grid.WorldToCell(targetPosition);
+        hasLastTargetCell = true;
+
         path = pathfinder.FindPath(
             transform.position,
-            grid.CellToWorldCenter(targetTile)
+            targetPosition
         );
-
-        currentPathIndex = 0;
 
         if (path == null)
         {
