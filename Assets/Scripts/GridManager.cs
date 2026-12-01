@@ -42,8 +42,8 @@ public class GridManager : MonoBehaviour
 
     public Vector3Int WorldToCell(Vector3 worldPos)
     {
-        int x = Mathf.RoundToInt((worldPos.x - gridOrigin.x) / cellSize);
-        int y = Mathf.RoundToInt((worldPos.y - gridOrigin.y) / cellSize);
+        int x = Mathf.FloorToInt((worldPos.x - gridOrigin.x) / cellSize);
+        int y = Mathf.FloorToInt((worldPos.y - gridOrigin.y) / cellSize);
 
         return new Vector3Int(x, y, 0);
     }
@@ -51,8 +51,8 @@ public class GridManager : MonoBehaviour
     public Vector3 CellToWorldCenter(Vector3Int cellPos)
     {
         return new Vector3(
-            gridOrigin.x + cellPos.x * cellSize,
-            gridOrigin.y + cellPos.y * cellSize,
+            gridOrigin.x + (cellPos.x + 0.25f) * cellSize,
+            gridOrigin.y + (cellPos.y + 0.75f) * cellSize,
             0
         );
     }
