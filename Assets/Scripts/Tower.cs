@@ -41,6 +41,7 @@ public class Tower : LevelElement {
 	{
 		if (enemy == null) return;
 		lookDirection = enemy.transform.position - transform.position;
+		lookDirection += enemy.GetComponent<Rigidbody2D>().linearVelocity * 0.6f;
 		transform.eulerAngles = new Vector3(0, 0, -90 + Mathf.Atan2(lookDirection.y, lookDirection.x) * 180 / Mathf.PI);
 	}
 
