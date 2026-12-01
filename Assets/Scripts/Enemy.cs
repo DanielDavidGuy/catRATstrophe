@@ -214,10 +214,12 @@ public class Enemy2D : MonoBehaviour
     {
         currentHealth -= damageAmount;
 
-        if (currentHealth <= 0)
-        {
-            Destroy(gameObject);
-        }
+        if (currentHealth <= 0) Die();
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
     }
 
 
