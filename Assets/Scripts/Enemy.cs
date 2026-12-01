@@ -56,14 +56,6 @@ public class Enemy2D : MonoBehaviour
     {
         currentHealth = health;
         rb = GetComponent<Rigidbody2D>();
-
-        GameObject baseObject = GameObject.FindGameObjectWithTag("Base");
-        if (baseObject != null)
-        {
-            Vector3Int baseCell = grid.WorldToCell(baseObject.transform.position);
-            PushTarget(baseCell);
-        }
-
         RecalculatePath();
     }
 
@@ -95,6 +87,12 @@ public class Enemy2D : MonoBehaviour
         return true;
     }
 
+    public void ClearTargets()
+    {
+        targets.Clear();
+        RecalculatePath();
+    }
+
     public void setDirection(Vector3 dir)
     {
         transform.up = dir;
@@ -108,7 +106,12 @@ public class Enemy2D : MonoBehaviour
             float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
             if (distanceToPlayer < 3f)
             {
-                PushTarget(player);
+                if (targets.Count == 0 ||
+                    targets[targets.Count - 1].type != TargetType.GameObject ||
+                    targets[targets.Count - 1].gameObject != player)
+                {
+                    PushTarget(player);
+                }
             }
             else
             {
@@ -120,6 +123,9 @@ public class Enemy2D : MonoBehaviour
         }
 
         UpdateMovingTargetPath();
+
+        while (path != null && currentPathIndex >= path.Count && IsTopTargetWaypoint())
+            PopTarget();
 
         if (path == null || currentPathIndex >= path.Count)
         {
@@ -170,6 +176,17 @@ public class Enemy2D : MonoBehaviour
 
             rb.MoveRotation(nextAngle);
         }
+    }
+
+    private bool IsTopTargetWaypoint()
+    {
+        if (targets.Count == 0)
+            return false;
+
+        TargetEntry target = targets[targets.Count - 1];
+        return target.type == TargetType.GameObject &&
+            target.gameObject != null &&
+            target.gameObject.GetComponent<Waypoint>() != null;
     }
 
     private void UpdateMovingTargetPath()
