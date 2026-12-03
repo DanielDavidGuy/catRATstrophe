@@ -28,7 +28,7 @@ public class LevelManager : MonoBehaviour
 
         if (gameTime - lastResourceSpawnTime > resourceSpawnTime) {
             Resource randomResource = resourceReference.Keys.ElementAt(Random.Range(0, spawnerReference.Count));
-            randomSpawner.SpawnRandom(randomResource);
+            randomSpawner.SpawnRandom(randomResource, false);
             lastResourceSpawnTime = gameTime;
         }
     }
