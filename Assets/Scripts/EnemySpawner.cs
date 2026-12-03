@@ -6,11 +6,11 @@ public class EnemySpawner : LevelElement
 {
     [SerializeField] private Enemy2D enemyPrefab;
     [SerializeField] private float spawnTime;
+    [SerializeField] private bool canSpawn;
 
-    private bool canSpawn;
-
-    void Start()
-    {
+    void InitializeValues(Enemy2D enemyPrefab, float spawnTime) {
+        this.enemyPrefab = enemyPrefab;
+        this.spawnTime = spawnTime;
         canSpawn = true;
     }
 
