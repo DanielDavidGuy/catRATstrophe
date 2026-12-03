@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "CatRATstrophe.slnx"
+    "dotnet.defaultSolution": "catRATstrophe.slnx"
 }

@@ -30,7 +30,7 @@ public class GridManager : MonoBehaviour
 
             if (tiles.ContainsKey(cell))
             {
-                Debug.LogWarning($"Duplicate tile at {cell}");
+                // Debug.LogWarning($"Duplicate tile at {cell}");
                 continue;
             }
 
@@ -51,8 +51,8 @@ public class GridManager : MonoBehaviour
     public Vector3 CellToWorldCenter(Vector3Int cellPos)
     {
         return new Vector3(
-            gridOrigin.x + (cellPos.x + 0.25f) * cellSize,
-            gridOrigin.y + (cellPos.y + 0.75f) * cellSize,
+            gridOrigin.x + (cellPos.x + 0.5f) * cellSize,
+            gridOrigin.y + (cellPos.y + 0.5f) * cellSize,
             0
         );
     }

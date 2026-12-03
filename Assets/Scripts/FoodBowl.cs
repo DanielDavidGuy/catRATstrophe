@@ -25,6 +25,7 @@ public class FoodBowl : MonoBehaviour
 
     void Die()
     {
-        Destroy(gameObject);
+        // Destroy(gameObject); // don't destroy this
+        Debug.Log("Food bowl died.");
     }
 }
