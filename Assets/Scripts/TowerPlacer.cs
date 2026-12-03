@@ -6,7 +6,8 @@ using System;
 
 public class TowerPlacer : MonoBehaviour
 {
-    [SerializeField] private Tower towerPrefab;
+    [SerializeField] private Tower yarnTowerPrefab;
+    [SerializeField] private Tower nailTowerPrefab;
     [SerializeField] private TileSelector tileSelector;
     [Range(0,100)]
 	[SerializeField] private int scrapPercentage;
@@ -48,10 +49,16 @@ public class TowerPlacer : MonoBehaviour
     }
 
     private void placeTower(Tile tile) {
-        if (!canAfford(towerPrefab)) return;
-        tile.placeElement(towerPrefab);
-        foreach (KeyValuePair<Material, int> cost in towerPrefab.getCost())
-            Inventory.inventory[cost.Key] -= cost.Value;
+        if (canAfford(yarnTowerPrefab)) {
+            tile.placeElement(yarnTowerPrefab);
+            foreach (KeyValuePair<Material, int> cost in yarnTowerPrefab.getCost())
+                Inventory.inventory[cost.Key] -= cost.Value;
+        } else if (canAfford(nailTowerPrefab))
+        {
+            tile.placeElement(nailTowerPrefab);
+            foreach (KeyValuePair<Material, int> cost in nailTowerPrefab.getCost())
+                Inventory.inventory[cost.Key] -= cost.Value;
+        }
     }
 
     private bool canAfford(Tower tower) {

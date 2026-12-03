@@ -1,5 +1,6 @@
 public enum Material
 {
     Yarn,
-    Nails
+    Nails,
+    Wires
 }

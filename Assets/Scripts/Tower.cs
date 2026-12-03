@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class Tower : LevelElement {
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] private int health, damage;
-    [SerializeField] private float shootingSpeed, reloadTime, shootForce;
+    [SerializeField] private float reloadTime, shootForce;
     [SerializeField] private List<float> shootingAngles;
 	[SerializeField] private Dictionary<Material, int> cost;
     private bool canShoot;

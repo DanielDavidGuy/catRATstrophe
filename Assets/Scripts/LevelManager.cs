@@ -10,8 +10,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] Dictionary<EnemySpawner, int> spawnerReference;
     [SerializeField] Dictionary<Resource, int> resourceReference;
     [SerializeField] protected float enemySpawnTime, resourceSpawnTime;
-    private float lastEnemySpawnTime;
-    private float lastResourceSpawnTime;
+    private float lastEnemySpawnTime, lastResourceSpawnTime;
 
     void Start()
     {
@@ -25,6 +24,12 @@ public class LevelManager : MonoBehaviour
             EnemySpawner randomEnemySpawner = spawnerReference.Keys.ElementAt(Random.Range(0, spawnerReference.Count));
             randomSpawner.SpawnRandom(randomEnemySpawner, true);
             lastEnemySpawnTime = gameTime;
+        }
+
+        if (gameTime - lastResourceSpawnTime > resourceSpawnTime) {
+            Resource randomResource = resourceReference.Keys.ElementAt(Random.Range(0, spawnerReference.Count));
+            randomSpawner.SpawnRandom(randomResource);
+            lastResourceSpawnTime = gameTime;
         }
     }
 }

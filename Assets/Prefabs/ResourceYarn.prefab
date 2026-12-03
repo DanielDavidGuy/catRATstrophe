@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 849816395841901445}
   - component: {fileID: 5450503897857482535}
   m_Layer: 0
-  m_Name: Resource
+  m_Name: ResourceYarn
   m_TagString: Resource
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
