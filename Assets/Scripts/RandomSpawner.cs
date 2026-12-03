@@ -6,6 +6,7 @@ using System.Linq;
 public class RandomSpawner : MonoBehaviour {
     [SerializeField] protected Tilemap tilemap;
     [SerializeField] protected LevelElement testElement;
+    [SerializeField] protected LevelElement testElement2;
     protected List<Tile> tiles;
     protected List<Tile> boundaryTiles;
 
@@ -21,11 +22,9 @@ public class RandomSpawner : MonoBehaviour {
         foreach (Tile tile in tiles) tileLookup[tile.transform.position] = tile;
         foreach (Tile tile in tiles) tile.FindNeighbors(tileLookup);
         foreach (Tile tile in tiles) if (tile.neighbors.Count < 4) boundaryTiles.Add(tile);
-
-        SpawnRandom(testElement, true);
     }
 
-    void SpawnRandom(LevelElement element, bool onBoundary=false) {
+    public void SpawnRandom(LevelElement element, bool onBoundary=false) {
         List<Tile> applicableTiles = onBoundary ? boundaryTiles : tiles;
         applicableTiles = applicableTiles.Where(tile => !tile.hasElement()).ToList();
         applicableTiles[Random.Range(0, applicableTiles.Count)].placeElement(element);
