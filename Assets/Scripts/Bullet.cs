@@ -33,7 +33,13 @@ public class Bullet : MonoBehaviour
 	void OnTriggerEnter2D(Collider2D other) {
 		if (other.tag == target) {
 			other.GetComponent<Enemy2D>().TakeDamage(hitDamage);
-			Destroy(this.gameObject);
+			health--;
+			if (health <= 0) Die();
 		}
+	}
+
+	void Die()
+	{
+		Destroy(gameObject);
 	}
 }

@@ -27990,10 +27990,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2735ae6745d1447f8a6be6227151917e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  yarnTowerPrefab: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-  nailTowerPrefab: {fileID: 7364313477664605890, guid: 1b566f87ac79646b48e2b6c2e48f25c0, type: 3}
+  towerPrefabs:
+  - {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+  - {fileID: 7364313477664605890, guid: 1b566f87ac79646b48e2b6c2e48f25c0, type: 3}
+  - {fileID: 7364313477664605890, guid: 7996ac1a7bd164c4d9d94e138764d27a, type: 3}
   tileSelector: {fileID: 1058468232}
   scrapPercentage: 50
+  selectedTower: 0
 --- !u!114 &1865965763
 MonoBehaviour:
   m_ObjectHideFlags: 0
