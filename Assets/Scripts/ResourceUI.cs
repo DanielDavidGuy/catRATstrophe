@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ResourceUI : MonoBehaviour {
-	private Text displayText;
+	private TMP_Text displayText;
 
     void Start() {
-		displayText = GetComponent<Text>();
+		displayText = GetComponent<TMP_Text>();
     }
 
     void Update() {

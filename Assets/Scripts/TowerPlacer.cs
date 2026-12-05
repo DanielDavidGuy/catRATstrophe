@@ -75,9 +75,7 @@ public class TowerPlacer : MonoBehaviour
         for (int i = 0; i < towerPrefabs.Length; i++)
         {
             Key key = Key.Digit1 + i;
-            if (Keyboard.current[key].wasPressedThisFrame) 
-            {selectedTower = i;
-            Debug.Log(i);}
+            if (Keyboard.current[key].wasPressedThisFrame) selectedTower = i;
         }
     }
 }
