@@ -68,6 +68,8 @@ public class GridManager : MonoBehaviour
         if (!tiles.ContainsKey(cellPos))
             return false;
 
+        Debug.Log("Made it this far");
+
         Vector3 worldCenter = CellToWorldCenter(cellPos);
 
         Collider2D hit = Physics2D.OverlapCircle(

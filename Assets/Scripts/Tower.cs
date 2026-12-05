@@ -6,6 +6,7 @@ public class Tower : LevelElement {
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] private int health, damage;
     [SerializeField] private float reloadTime, shootForce;
+	[SerializeField] CircleCollider2D detectionArea;
     [SerializeField] private List<float> shootingAngles;
 	[SerializeField] private Dictionary<Material, int> cost;
     private bool canShoot;
@@ -24,16 +25,22 @@ public class Tower : LevelElement {
     }
 	
 	protected Enemy2D GetClosestEnemy() {
-		Vector3 pos = this.transform.position;
+		Vector3 pos = transform.position;
 		float dist = float.PositiveInfinity;
 		Enemy2D targ = null;
-		foreach(Enemy2D enemy in Enemy2D.Enemies) {
-			var d = (pos - enemy.transform.position).sqrMagnitude;
-			if(d < dist) {
+
+		Collider2D[] colliders = Physics2D.OverlapCircleAll(detectionArea.bounds.center, detectionArea.radius);
+
+		foreach (Collider2D collider in colliders) {
+			Enemy2D enemy = collider.GetComponent<Enemy2D>();
+			if (enemy == null) continue;
+			float d = (pos - enemy.transform.position).sqrMagnitude;
+			if (d < dist) {
 				targ = enemy;
 				dist = d;
 			}
 		}
+
 		return targ;
 	}
 

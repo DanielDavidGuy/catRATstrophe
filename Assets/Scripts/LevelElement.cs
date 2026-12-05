@@ -5,6 +5,22 @@ using UnityEngine;
 public abstract class LevelElement : MonoBehaviour
 {
     [SerializeField] private TMP_Text popupText;
+    private Vector3 textPosition;
+    private Quaternion textRotation;
+
+    void Awake()
+    {
+        if (popupText == null) return;
+        textPosition = popupText.gameObject.transform.position;
+        textRotation = popupText.gameObject.transform.rotation;
+    }
+
+    void LateUpdate()
+    {
+        if (popupText == null) return;
+        popupText.gameObject.transform.position = textPosition;
+        popupText.gameObject.transform.rotation = textRotation;
+    }
 
     public void onHover()
     {

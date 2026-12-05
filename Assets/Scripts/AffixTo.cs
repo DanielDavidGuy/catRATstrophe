@@ -27,15 +27,8 @@ public class AffixTo : MonoBehaviour
 
     void Update()
     {
-        if (inheritPlayerRotation) currentRotation = calculateOffsetFromPlayerRotation();
+        if (inheritPlayerRotation) currentRotation = PlayerMovement.instance.currentRotation;
         transform.position = other.transform.position + (Vector3) rotateVector(offset, currentRotation);
-    }
-
-    private Vector2 calculateOffsetFromPlayerRotation()
-    {
-        Vector2 moveDirection = moveAction.ReadValue<Vector2>().normalized;
-        if (moveDirection == Vector2.zero) return currentRotation;
-        return moveDirection;
     }
 
 	private Vector2 rotateVector(Vector2 vector, Vector2 direction)

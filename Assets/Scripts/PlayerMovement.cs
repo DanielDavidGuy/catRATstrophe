@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 	private PlayerInput input;
 	private InputAction moveAction;
 	private Vector2 moveDirection;
+	public Vector2 currentRotation;
 
 	void Awake()
 	{
@@ -33,7 +34,13 @@ public class PlayerMovement : MonoBehaviour
 			if (moveSpeed >= 0) moveSpeed -= friction;
 			rigidBody.linearVelocity = rigidBody.linearVelocity.normalized * moveSpeed;
 		}
+		UpdateCurrentRotation();
+	}
 
+	protected void UpdateCurrentRotation()
+	{
+        if (moveDirection == Vector2.zero) return;
+        currentRotation = moveDirection;
 	}
 	void Update()
 	{
