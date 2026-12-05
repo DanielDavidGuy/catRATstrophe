@@ -7239,16 +7239,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   randomSpawner: {fileID: 277126806}
   spawnerReference:
-  - key: {fileID: 3745674857883137186, guid: 158cdfc8fe1054401a649ac13b70d97f, type: 3}
+  - key: {fileID: 302802114234226907, guid: 2505b393ac2ed4420846bdcbb8389961, type: 3}
     value: 2
-  - key: {fileID: 3745674857883137186, guid: 22617aca303e3468fb3f78ec603172b8, type: 3}
+  - key: {fileID: 3408811747286090274, guid: 72b224d55ae5a4e15b2fa6f6264f001f, type: 3}
     value: 1
   resourceReference:
-  - key: {fileID: 5450503897857482535, guid: 2649647b41093ec4c911ed2d4341971b, type: 3}
+  - key: {fileID: 1924757041801315876, guid: 943ba5fe4a9b04f2a81a9aeaaa05994e, type: 3}
     value: 1
-  - key: {fileID: 5450503897857482535, guid: c02d8b8462cbd4012b690aec609bc9a8, type: 3}
+  - key: {fileID: 1924757041801315876, guid: b741cb832c47143399d3d343706c2158, type: 3}
     value: 2
-  - key: {fileID: 5450503897857482535, guid: d3a8368dde4ee4f84a119bfc4e105e3c, type: 3}
+  - key: {fileID: 1924757041801315876, guid: 1a2fe173c3ca24d5aa5e330a739f6c1a, type: 3}
     value: 3
   enemySpawnTime: 10
   resourceSpawnTime: 10
@@ -8933,7 +8933,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000753d366e175f3280f1c708cdi
+  m_ApplyToSortingLayers: 00000000753d366e175f3280f1c708cdcf90a699i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -18213,7 +18213,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -30
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

@@ -13,9 +13,9 @@ public class TileSelector : MonoBehaviour
 		if (collision == null) return;
 		Tile newTile = collision.GetComponent<Tile>();
 		if (newTile == null || newTile == selectedTile) return;
-        if (selectedTile != null && highlightSelectedTile) selectedTile.setHighlighted(false);
+        if (selectedTile != null && highlightSelectedTile) selectedTile.offHover();
         selectedTile = newTile;
-        if (highlightSelectedTile) selectedTile.setHighlighted(true);
+        if (highlightSelectedTile) selectedTile.onHover();
     }
 
 }

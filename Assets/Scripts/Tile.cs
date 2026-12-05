@@ -27,9 +27,16 @@ public class Tile : MonoBehaviour
 		spriteRenderer.color = isOffset ? offsetColor : baseColor;
 	}
 
-	public void setHighlighted(bool highlighted)
+	public void onHover()
 	{
-		highlightTile.SetActive(highlighted);
+		highlightTile.SetActive(true);
+		if (levelElement != null) levelElement.onHover();
+	}
+
+	public void offHover()
+	{
+		highlightTile.SetActive(false);
+		if (levelElement != null) levelElement.offHover();
 	}
 
 	public LevelElement placeElement(LevelElement elementPrefab)

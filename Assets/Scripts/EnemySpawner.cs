@@ -5,13 +5,12 @@ using System.Collections.Generic;
 public class EnemySpawner : LevelElement
 {
     [SerializeField] private Enemy2D enemyPrefab;
-    [SerializeField] private float spawnTime;
+    [SerializeField] private float spawnTime, lifetime;
     [SerializeField] private bool canSpawn;
-
-    void InitializeValues(Enemy2D enemyPrefab, float spawnTime) {
-        this.enemyPrefab = enemyPrefab;
-        this.spawnTime = spawnTime;
-        canSpawn = true;
+    
+    void Start()
+    {
+        StartCoroutine(DespawnAfterTime());
     }
 
     void FixedUpdate()
@@ -109,5 +108,11 @@ public class EnemySpawner : LevelElement
         }
 
         return closestWaypoint;
+    }
+
+    private IEnumerator DespawnAfterTime()
+    {
+        yield return new WaitForSeconds(lifetime);
+        Destroy(gameObject);
     }
 }
