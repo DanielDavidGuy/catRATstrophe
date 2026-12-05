@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
 using System;
+using System.Linq;
 
 public class TowerPlacer : MonoBehaviour
 {
@@ -11,13 +12,14 @@ public class TowerPlacer : MonoBehaviour
     [Range(0,100)]
 	[SerializeField] private int scrapPercentage;
     private PlayerInput input;
-    private InputAction placeAction;
+    private InputAction placeAction, mineAction;
     public int selectedTower;
 
     void Awake()
     {
         input = new PlayerInput();
         placeAction = input.Player.Place;
+        mineAction = input.Player.Mine;
     }
 
     void OnEnable()
@@ -33,26 +35,34 @@ public class TowerPlacer : MonoBehaviour
     void Update()
     {
         updateSelection();
-        if (!placeAction.WasPerformedThisFrame()) return;
         Tile tile = tileSelector.selectedTile;
-        if (tile == null) return;
-        switch (tile.getElement()) {
-            case Resource resource when resource.hasMaterials():
-                resource.mine();
-                break;
-            case Tower tower:
-                removeTower(tile, tower);
-                break;
-            case null:
-                placeTower(tile);
-                break;
-        }
+        if (placeAction.WasPerformedThisFrame()) {
+            switch (tile.getElement()) {
+                case Tower tower:
+                    pushTower(tile);
+                    break;
+                case null:
+                    placeTower(tile);
+                    break;
+            }
+        } else if (mineAction.WasPerformedThisFrame()) {
+            switch (tile.getElement()) {
+                case Tower tower:
+                    removeTower(tile, tower);
+                    break;
+                case Resource resource:
+                    resource.mine();
+                    break;
+                case null:
+                    break;
+            }
+        }  
     }
 
     private void placeTower(Tile tile) {
         Tower tower = towerPrefabs[selectedTower];
         if (!canAfford(tower)) return;
-        tile.placeElement(tower);
+        tile.placeElement(tower).onHover();
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             Inventory.inventory[cost.Key] -= cost.Value;
     }
@@ -67,6 +77,12 @@ public class TowerPlacer : MonoBehaviour
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             Inventory.inventory[cost.Key] += Mathf.FloorToInt(cost.Value * scrapPercentage * 0.01f);
         tile.destroyElement();
+    }
+
+    private void pushTower(Tile tile)
+    {
+        Direction direction = DirectionUtils.DirectionDictionary.FirstOrDefault(x => x.Value == PlayerMovement.instance.currentDirection.normalized).Key;
+        tile.pushElement(direction);
     }
 
     private void updateSelection()

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class Tile : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class Tile : MonoBehaviour
 	[SerializeField] private GameObject highlightTile;
 	[SerializeField] private LevelElement startingElement;
 	private LevelElement levelElement;
-	[SerializeField] public Dictionary<Vector2, Tile> neighbors = new Dictionary<Vector2, Tile>();
+	[SerializeField] public Dictionary<Direction, Tile> neighbors = new Dictionary<Direction, Tile>();
 	
 	// [Range(0f, 1f)]
 	// [SerializeField] private float highlightIntensity = 0.5f;
@@ -45,6 +46,11 @@ public class Tile : MonoBehaviour
 		return levelElement;
 	}
 
+	public void setElement(LevelElement element)
+	{
+		levelElement = element;
+	}
+
 	public LevelElement getElement()
 	{
 		return levelElement;
@@ -65,18 +71,40 @@ public class Tile : MonoBehaviour
 	public void FindNeighbors(Dictionary<Vector2, Tile> tileLookup)
     {
         Vector2 pos = transform.position;
-        Vector2[] directions =
+        foreach (KeyValuePair<Direction, Vector2> keyValuePair in DirectionUtils.DirectionDictionary)
         {
-            Vector2.up,
-            Vector2.down,
-            Vector2.left,
-            Vector2.right
-        };
-
-        foreach (Vector2 direction in directions)
-        {
-            Vector2 neighborPos = pos + direction;
-            if (tileLookup.TryGetValue(neighborPos, out Tile neighbor)) neighbors.Add(direction, neighbor);
+            Vector2 neighborPos = pos + keyValuePair.Value;
+            if (tileLookup.TryGetValue(neighborPos, out Tile neighbor)) neighbors.Add(keyValuePair.Key, neighbor);
         }
     }
+
+	public void pushElement(Direction direction)
+	{
+		Tile targetTile = neighbors[direction];
+		if (targetTile.hasElement()) return;
+		Vector3 targetLocation = levelElement.gameObject.transform.position + (Vector3) DirectionUtils.DirectionDictionary[direction];
+		StartCoroutine(MoveElement(levelElement, targetLocation, 0.1f));
+		targetTile.setElement(levelElement);
+		levelElement.offHover();
+		levelElement = null;
+	}
+
+	protected IEnumerator MoveElement(LevelElement element, Vector3 target, float timeToMove)
+    {
+        Vector3 startPos = element.gameObject.transform.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < timeToMove)
+        {
+            float t = elapsedTime / timeToMove;
+            
+            element.gameObject.transform.position = Vector3.Lerp(startPos, target, t);
+            
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        element.gameObject.transform.position = target;
+    }
+
 }

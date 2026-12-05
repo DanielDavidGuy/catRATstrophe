@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
 	private PlayerInput input;
 	private InputAction moveAction;
 	private Vector2 moveDirection;
-	public Vector2 currentRotation;
+	public Vector2 currentDirection;
 
 	void Awake()
 	{
@@ -40,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
 	protected void UpdateCurrentRotation()
 	{
         if (moveDirection == Vector2.zero) return;
-        currentRotation = moveDirection;
+        currentDirection = moveDirection;
 	}
 	void Update()
 	{

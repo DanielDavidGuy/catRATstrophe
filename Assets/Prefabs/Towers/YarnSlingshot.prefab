@@ -8,9 +8,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 481463957519478260, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1183889638755870897, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_Name
-      value: Tower
+      value: YarnSlingshot
       objectReference: {fileID: 0}
     - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_LocalPosition.x
