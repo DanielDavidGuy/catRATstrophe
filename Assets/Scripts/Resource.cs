@@ -5,6 +5,8 @@ public class Resource : LevelElement {
     [SerializeField] private int capacity;
     [SerializeField] private Material material;
     [SerializeField] private int materialPerHit;
+    [SerializeField] protected ParticleSystem particlePrefab;
+    [SerializeField] protected Color particleColor;
     // [SerializeField] private float refreshTime;
     private int materialsLeft;
 
@@ -21,6 +23,7 @@ public class Resource : LevelElement {
     public void mine()
     {
 		Inventory.inventory[material] += materialPerHit;
+        ParticleHelper.playParticle(particlePrefab, transform.position, particleColor);
         if (--materialsLeft <= 0) occupiedTile.destroyElement();
     }
 

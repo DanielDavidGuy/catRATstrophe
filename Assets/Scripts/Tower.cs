@@ -10,11 +10,16 @@ public class Tower : LevelElement {
 	[SerializeField] CircleCollider2D detectionArea;
     [SerializeField] private List<float> shootingAngles;
 	[SerializeField] private Dictionary<Material, int> cost;
+    [SerializeField] protected ParticleSystem placeParticlePrefab;
+    [SerializeField] protected Color placeParticleColor;
+    [SerializeField] protected ParticleSystem hitParticlePrefab;
+    [SerializeField] protected Color hitParticleColor;
     private bool canShoot;
 	private Vector2 lookDirection;
 	private Enemy2D target;
 
     void Start() {
+		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
         canShoot = true;
 		shootingAngles.Add(0);
     }
@@ -105,6 +110,7 @@ public class Tower : LevelElement {
 
 	public void Scrap()
 	{
+		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
 		foreach (KeyValuePair<Material, int> materialCost in getCost())
             Inventory.inventory[materialCost.Key] += Mathf.FloorToInt(materialCost.Value * 50f * 0.01f);
 		occupiedTile.destroyElement();
@@ -118,5 +124,25 @@ public class Tower : LevelElement {
     public override void onMine()
     {
         Scrap();
+    }
+
+	void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.TryGetComponent<Enemy2D>(out Enemy2D enemy))
+        {
+            enemy.Die();
+            takeDamage();
+        }
+    }
+
+    void takeDamage()
+    {
+		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
+        if (--health <= 0) Die();
+    }
+
+    void Die()
+    {
+        Destroy(gameObject);
     }
 }

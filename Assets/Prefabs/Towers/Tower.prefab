@@ -109,6 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d38e90665a82348d69cfd7dc5f3a7905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
+  occupiedTile: {fileID: 0}
   popupText: {fileID: 933000296185349940}
   bulletPrefab: {fileID: 8300910519116636012, guid: 0290bacc25d0044488f8b0f8186e6e12, type: 3}
   health: 5
@@ -120,6 +121,10 @@ MonoBehaviour:
   cost:
   - key: 0
     value: 2
+  placeParticlePrefab: {fileID: 3811887069733294684, guid: 2909f0a894c2a4cb9aab12c7478ae5c9, type: 3}
+  placeParticleColor: {r: 1, g: 0, b: 0, a: 0.5019608}
+  hitParticlePrefab: {fileID: 3811887069733294684, guid: 0ac782838eeb44acc873e450f799f191, type: 3}
+  hitParticleColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!50 &2474025088226645393
 Rigidbody2D:
   serializedVersion: 5
