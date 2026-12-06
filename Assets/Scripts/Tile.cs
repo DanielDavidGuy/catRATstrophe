@@ -9,7 +9,7 @@ public class Tile : MonoBehaviour
 	[SerializeField] private SpriteRenderer spriteRenderer;
 	[SerializeField] private GameObject highlightTile;
 	[SerializeField] private LevelElement startingElement;
-	private LevelElement levelElement;
+	public LevelElement levelElement;
 	[SerializeField] public Dictionary<Direction, Tile> neighbors = new Dictionary<Direction, Tile>();
 	
 	// [Range(0f, 1f)]
@@ -43,6 +43,7 @@ public class Tile : MonoBehaviour
 	public LevelElement placeElement(LevelElement elementPrefab)
 	{
 		levelElement = Instantiate(elementPrefab, transform);
+		levelElement.occupiedTile = this;
 		return levelElement;
 	}
 
@@ -76,35 +77,6 @@ public class Tile : MonoBehaviour
             Vector2 neighborPos = pos + keyValuePair.Value;
             if (tileLookup.TryGetValue(neighborPos, out Tile neighbor)) neighbors.Add(keyValuePair.Key, neighbor);
         }
-    }
-
-	public void pushElement(Direction direction)
-	{
-		Tile targetTile = neighbors[direction];
-		if (targetTile.hasElement()) return;
-		Vector3 targetLocation = levelElement.gameObject.transform.position + (Vector3) DirectionUtils.DirectionDictionary[direction];
-		StartCoroutine(MoveElement(levelElement, targetLocation, 0.1f));
-		targetTile.setElement(levelElement);
-		levelElement.offHover();
-		levelElement = null;
-	}
-
-	protected IEnumerator MoveElement(LevelElement element, Vector3 target, float timeToMove)
-    {
-        Vector3 startPos = element.gameObject.transform.position;
-        float elapsedTime = 0f;
-
-        while (elapsedTime < timeToMove)
-        {
-            float t = elapsedTime / timeToMove;
-            
-            element.gameObject.transform.position = Vector3.Lerp(startPos, target, t);
-            
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-
-        element.gameObject.transform.position = target;
     }
 
 }

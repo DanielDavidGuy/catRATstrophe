@@ -24060,6 +24060,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7702247729201546489, guid: b9bfc658880de49e49318b9f6ece7d68, type: 3}
+      propertyPath: startingElement
+      value: 
+      objectReference: {fileID: 830430720939413809, guid: b2279c42d4ff64235b6805de4a5b6dd9, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26120,7 +26124,7 @@ MonoBehaviour:
   acceleration: 1
   terminalVelocity: 5
   friction: 1
-  currentRotation: {x: 0, y: 0}
+  currentDirection: {x: 0, y: 0}
 --- !u!50 &1865965758
 Rigidbody2D:
   serializedVersion: 5

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 
 public class Tower : LevelElement {
     [SerializeField] private Bullet bulletPrefab;
@@ -70,4 +71,52 @@ public class Tower : LevelElement {
 	{
 		return cost;
 	}
+
+	public void Push()
+	{
+        Direction direction = DirectionUtils.DirectionDictionary.FirstOrDefault(x => x.Value == PlayerMovement.instance.currentDirection.normalized).Key;
+        Tile targetTile = occupiedTile.neighbors[direction];
+		if (targetTile.hasElement()) return;
+		Vector3 targetLocation = gameObject.transform.position + (Vector3) DirectionUtils.DirectionDictionary[direction];
+		StartCoroutine(MoveTo(targetLocation, 0.1f));
+		targetTile.setElement(this);
+		offHover();
+		occupiedTile.setElement(null);
+		occupiedTile = targetTile;
+	}
+
+	protected IEnumerator MoveTo(Vector3 target, float timeToMove)
+    {
+        Vector3 startPos = gameObject.transform.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < timeToMove)
+        {
+            float t = elapsedTime / timeToMove;
+            
+            gameObject.transform.position = Vector3.Lerp(startPos, target, t);
+            
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        gameObject.transform.position = target;
+    }
+
+	public void Scrap()
+	{
+		foreach (KeyValuePair<Material, int> materialCost in getCost())
+            Inventory.inventory[materialCost.Key] += Mathf.FloorToInt(materialCost.Value * 50f * 0.01f);
+		occupiedTile.destroyElement();
+	}
+
+    public override void onInteract()
+    {
+        Push();
+    }
+
+    public override void onMine()
+    {
+        Scrap();
+    }
 }

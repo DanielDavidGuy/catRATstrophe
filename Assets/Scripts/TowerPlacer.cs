@@ -35,27 +35,13 @@ public class TowerPlacer : MonoBehaviour
     void Update()
     {
         updateSelection();
-        Tile tile = tileSelector.selectedTile;
+        Tile targetTile = tileSelector.selectedTile;
+        LevelElement targetElement = targetTile.getElement();
         if (placeAction.WasPerformedThisFrame()) {
-            switch (tile.getElement()) {
-                case Tower tower:
-                    pushTower(tile);
-                    break;
-                case null:
-                    placeTower(tile);
-                    break;
-            }
+            if (targetElement == null) placeTower(targetTile);
+            else targetElement.onInteract();
         } else if (mineAction.WasPerformedThisFrame()) {
-            switch (tile.getElement()) {
-                case Tower tower:
-                    removeTower(tile, tower);
-                    break;
-                case Resource resource:
-                    resource.mine();
-                    break;
-                case null:
-                    break;
-            }
+            if (targetElement != null) targetElement.onMine();
         }  
     }
 
@@ -71,18 +57,6 @@ public class TowerPlacer : MonoBehaviour
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             if (Inventory.inventory[cost.Key] < cost.Value) return false;
         return true;
-    }
-
-    private void removeTower(Tile tile, Tower tower) {
-        foreach (KeyValuePair<Material, int> cost in tower.getCost())
-            Inventory.inventory[cost.Key] += Mathf.FloorToInt(cost.Value * scrapPercentage * 0.01f);
-        tile.destroyElement();
-    }
-
-    private void pushTower(Tile tile)
-    {
-        Direction direction = DirectionUtils.DirectionDictionary.FirstOrDefault(x => x.Value == PlayerMovement.instance.currentDirection.normalized).Key;
-        tile.pushElement(direction);
     }
 
     private void updateSelection()

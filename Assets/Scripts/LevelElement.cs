@@ -4,6 +4,7 @@ using UnityEngine;
 
 public abstract class LevelElement : MonoBehaviour
 {
+    public Tile occupiedTile;
     [SerializeField] private TMP_Text popupText;
     private Vector3 textPosition;
     private Quaternion textRotation;

@@ -13,15 +13,15 @@ public class Resource : LevelElement {
         materialsLeft = capacity;
     }
 
-    public bool hasMaterials()
+    public override void onMine()
     {
-        return materialsLeft > 0;
+        mine();
     }
 
     public void mine()
     {
 		Inventory.inventory[material] += materialPerHit;
-        if (--materialsLeft <= 0) Destroy(gameObject);
+        if (--materialsLeft <= 0) occupiedTile.destroyElement();
     }
 
     // public IEnumerator refreshResources()
