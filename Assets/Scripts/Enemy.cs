@@ -6,6 +6,8 @@ public class Enemy2D : MonoBehaviour
 {
     public static HashSet<Enemy2D> Enemies = new HashSet<Enemy2D>();
     [SerializeField] protected float health, moveSpeed;
+    [SerializeField] protected ParticleSystem hurtParticle, deathParticle;
+    [SerializeField] protected Color particleColor;
     private float currentHealth;
     protected Rigidbody2D rb;
 
@@ -213,12 +215,13 @@ public class Enemy2D : MonoBehaviour
     public void TakeDamage(float damageAmount)
     {
         currentHealth -= damageAmount;
-
         if (currentHealth <= 0) Die();
+        else ParticleHelper.playParticle(hurtParticle, transform.position, particleColor);
     }
 
     public void Die()
     {
+        ParticleHelper.playParticle(deathParticle, transform.position, particleColor);
         Destroy(gameObject);
     }
 

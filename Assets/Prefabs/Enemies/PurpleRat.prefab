@@ -155,6 +155,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 3
   moveSpeed: 1
+  hurtParticle: {fileID: 3811887069733294684, guid: 733daff17b46042ed9e46bf5f4cb1ac3, type: 3}
+  deathParticle: {fileID: 3811887069733294684, guid: 0ac782838eeb44acc873e450f799f191, type: 3}
+  particleColor: {r: 0.28627452, g: 0.22745098, b: 0.84313726, a: 0.5019608}
   targets:
   - type: 0
     tile: {x: 4, y: 2, z: 0}
