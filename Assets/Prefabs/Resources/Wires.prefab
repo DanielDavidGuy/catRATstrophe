@@ -61,6 +61,10 @@ PrefabInstance:
       value: 0.6509434
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
+      propertyPath: hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c7f43d6b70b2549e18b769b286c14cdd, type: 3}
+    - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: material
       value: 2
       objectReference: {fileID: 0}

@@ -5,16 +5,21 @@ public class PlayerMovement : MonoBehaviour
 {
 	public static PlayerMovement instance;
 	[SerializeField] private float acceleration, terminalVelocity, friction;
+	[SerializeField] private AudioClip walkSound;
 	private float moveSpeed = 0;
 	private Rigidbody2D rigidBody;
 	private PlayerInput input;
 	private InputAction moveAction;
 	private Vector2 moveDirection;
 	public Vector2 currentDirection;
+	private AudioSource audioSource;
+	private bool isMoving;
+	private float stepTimer;
 
 	void Awake()
 	{
 		rigidBody = GetComponent<Rigidbody2D>();
+		audioSource = GetComponent<AudioSource>();
 		input = new PlayerInput();
 		moveAction = input.Player.Move;
 		if (PlayerMovement.instance == null) PlayerMovement.instance = this;
@@ -30,9 +35,11 @@ public class PlayerMovement : MonoBehaviour
 		{
 			if (moveSpeed < terminalVelocity) moveSpeed += acceleration;
 			rigidBody.linearVelocity = moveDirection * moveSpeed;
+			isMoving = true;
 		} else {
 			if (moveSpeed >= 0) moveSpeed -= friction;
 			rigidBody.linearVelocity = rigidBody.linearVelocity.normalized * moveSpeed;
+			isMoving = false;
 		}
 		UpdateCurrentRotation();
 	}
@@ -50,5 +57,23 @@ public class PlayerMovement : MonoBehaviour
 	void FixedUpdate()
 	{
 		Move();
+		checkForSound();
+	}
+
+	private void checkForSound()
+	{
+		if (isMoving)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+        	AudioHelper.PlaySoundWithRandomizedPitch(audioSource, walkSound, 0.7f, 0.9f);
+                stepTimer = 0.3f;
+            }
+        }
+        else
+        {
+            stepTimer = 0.1f;
+        }
 	}
 }

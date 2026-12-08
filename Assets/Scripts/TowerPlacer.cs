@@ -11,6 +11,8 @@ public class TowerPlacer : MonoBehaviour
     [SerializeField] private TileSelector tileSelector;
     [Range(0,100)]
 	[SerializeField] private int scrapPercentage;
+    [SerializeField] private AudioClip placeSound;
+	private AudioSource audioSource;
     private PlayerInput input;
     private InputAction placeAction, mineAction;
     public int selectedTower;
@@ -20,6 +22,7 @@ public class TowerPlacer : MonoBehaviour
         input = new PlayerInput();
         placeAction = input.Player.Place;
         mineAction = input.Player.Mine;
+		audioSource = GetComponent<AudioSource>();
     }
 
     void OnEnable()
@@ -51,6 +54,7 @@ public class TowerPlacer : MonoBehaviour
         tile.placeElement(tower).onHover();
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             Inventory.inventory[cost.Key] -= cost.Value;
+        AudioHelper.PlaySoundWithRandomizedPitch(audioSource, placeSound, 0.9f, 1.1f);
     }
 
     private bool canAfford(Tower tower) {
