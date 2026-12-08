@@ -6,6 +6,8 @@ public class Enemy2D : MonoBehaviour
 {
     public static HashSet<Enemy2D> Enemies = new HashSet<Enemy2D>();
     [SerializeField] protected float health, moveSpeed;
+	[SerializeField] CircleCollider2D towerDetectionArea;
+    [SerializeField] private bool isAggroOnTowers;
     [SerializeField] protected ParticleSystem hurtParticle, deathParticle;
     [SerializeField] protected Color particleColor;
     private float currentHealth;
@@ -15,7 +17,7 @@ public class Enemy2D : MonoBehaviour
     [SerializeField] private List<TargetEntry> targets = new List<TargetEntry>();
     private List<Vector3> path;
     private int currentPathIndex;
-    [SerializeField] private float targetThreshold = 2.0f;
+    [SerializeField] private float targetThreshold = 0.2f;
     private GridManager grid;
     private Vector3Int lastTargetCell;
     private bool hasLastTargetCell;
@@ -102,27 +104,28 @@ public class Enemy2D : MonoBehaviour
 
     void FixedUpdate()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-        {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
-            if (distanceToPlayer < 3f)
-            {
-                if (targets.Count == 0 ||
-                    targets[targets.Count - 1].type != TargetType.GameObject ||
-                    targets[targets.Count - 1].gameObject != player)
-                {
-                    PushTarget(player);
-                }
-            }
-            else
-            {
-                if (targets.Count > 0 && targets[targets.Count - 1].type == TargetType.GameObject && targets[targets.Count - 1].gameObject == player)
-                {
-                    PopTarget();
-                }
-            }
-        }
+        // GameObject player = GameObject.FindGameObjectWithTag("Player");
+        // if (player != null)
+        // {
+        //     float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
+        //     if (distanceToPlayer < 3f)
+        //     {
+        //         if (targets.Count == 0 ||
+        //             targets[targets.Count - 1].type != TargetType.GameObject ||
+        //             targets[targets.Count - 1].gameObject != player)
+        //         {
+        //             PushTarget(player);
+        //         }
+        //     }
+        //     else
+        //     {
+        //         if (targets.Count > 0 && targets[targets.Count - 1].type == TargetType.GameObject && targets[targets.Count - 1].gameObject == player)
+        //         {
+        //             PopTarget();
+        //         }
+        //     }
+        // }
+        if (isAggroOnTowers && towerDetectionArea != null) TargetClosestTower();
 
         UpdateMovingTargetPath();
 
@@ -180,6 +183,65 @@ public class Enemy2D : MonoBehaviour
         }
     }
 
+    protected Tower GetTowerWithinDetectionRadius() {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(
+            towerDetectionArea.bounds.center,
+            towerDetectionArea.bounds.extents.x
+        );
+
+        Tower closestTower = null;
+        float closestDistance = float.PositiveInfinity;
+
+        foreach (Collider2D collider in colliders)
+        {
+            Tower tower = collider.GetComponent<Tower>();
+            if (tower == null) continue;
+
+            float distance = (
+                tower.transform.position - transform.position
+            ).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestTower = tower;
+            }
+        }
+
+        return closestTower;
+	}
+
+    protected void TargetClosestTower()
+    {
+        Tower currentTower = null;
+
+        if (targets.Count > 0)
+        {
+            TargetEntry currentTarget = targets[targets.Count - 1];
+            if (currentTarget.type == TargetType.GameObject && currentTarget.gameObject != null)
+            {
+                currentTower = currentTarget.gameObject.GetComponent<Tower>();
+            }
+        }
+
+        if (currentTower != null)
+        {
+            float distance = Vector2.Distance(
+                transform.position,
+                currentTower.transform.position
+            );
+
+            if (distance <= towerDetectionArea.bounds.extents.x)
+                return;
+        }
+
+        Tower targetTower = GetTowerWithinDetectionRadius();
+
+        if (targetTower != null)
+            PushTarget(targetTower.gameObject);
+
+    }
+
     private bool IsTopTargetWaypoint()
     {
         if (targets.Count == 0)
@@ -202,8 +264,7 @@ public class Enemy2D : MonoBehaviour
 
         if (target.gameObject == null)
         {
-            if (path != null)
-                RecalculatePath();
+            PopTarget();
             return;
         }
 

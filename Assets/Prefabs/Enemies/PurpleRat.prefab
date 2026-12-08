@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9e5498e4bbbf84d00ac13749d6aad240, type: 3}
-  m_Color: {r: 0.34793952, g: 0.2783019, b: 1, a: 1}
+  m_Color: {r: 0.2861168, g: 0.2028302, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -155,6 +155,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 3
   moveSpeed: 1
+  towerDetectionArea: {fileID: 0}
+  isAggroOnTowers: 0
   hurtParticle: {fileID: 3811887069733294684, guid: 733daff17b46042ed9e46bf5f4cb1ac3, type: 3}
   deathParticle: {fileID: 3811887069733294684, guid: 0ac782838eeb44acc873e450f799f191, type: 3}
   particleColor: {r: 0.28627452, g: 0.22745098, b: 0.84313726, a: 0.5019608}

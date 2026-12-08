@@ -70,12 +70,13 @@ public class GridManager : MonoBehaviour
 
         Vector3 worldCenter = CellToWorldCenter(cellPos);
 
-        Collider2D hit = Physics2D.OverlapCircle(
-            worldCenter,
-            nodeRadius,
-            obstacleLayer
-        );
+        // Collider2D hit = Physics2D.OverlapCircle(
+        //     worldCenter,
+        //     nodeRadius,
+        //     obstacleLayer
+        // );
 
-        return hit == null;
+        // return hit == null;
+        return true;
     }
 }

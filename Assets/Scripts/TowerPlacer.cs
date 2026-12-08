@@ -42,7 +42,7 @@ public class TowerPlacer : MonoBehaviour
         LevelElement targetElement = targetTile.getElement();
         if (placeAction.WasPerformedThisFrame()) {
             if (!targetTile.hasElement()) placeTower(targetTile);
-            else targetElement.onInteract();
+            else if (targetElement != null) targetElement.onInteract();
         } else if (mineAction.WasPerformedThisFrame()) {
             if (targetElement != null) targetElement.onMine();
         }  
