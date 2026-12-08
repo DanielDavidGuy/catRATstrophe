@@ -9,6 +9,7 @@ public class Tile : MonoBehaviour
 	[SerializeField] private SpriteRenderer spriteRenderer;
 	[SerializeField] private GameObject highlightTile;
 	[SerializeField] private LevelElement startingElement;
+	[SerializeField] private bool overrideOccupied;
 	public LevelElement levelElement;
 	[SerializeField] public Dictionary<Direction, Tile> neighbors = new Dictionary<Direction, Tile>();
 	
@@ -59,6 +60,7 @@ public class Tile : MonoBehaviour
 
 	public bool hasElement()
 	{
+		if (overrideOccupied) return true;
 		return levelElement != null;
 	}
 
