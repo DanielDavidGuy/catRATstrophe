@@ -113,6 +113,7 @@ public class EnemySpawner : LevelElement
     private IEnumerator DespawnAfterTime()
     {
         yield return new WaitForSeconds(lifetime);
+		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
         Destroy(gameObject);
     }
 }

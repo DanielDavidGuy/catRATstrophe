@@ -105,8 +105,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdb5bb504c3903840bbd58e2bec0a303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  occupiedTile: {fileID: 0}
   popupText: {fileID: 0}
+  placeParticlePrefab: {fileID: 3811887069733294684, guid: 2909f0a894c2a4cb9aab12c7478ae5c9, type: 3}
+  placeParticleColor: {r: 0.8862745, g: 0.5176471, b: 0.22745098, a: 1}
   enemyPrefab: {fileID: 0}
-  spawnTime: 5
-  lifetime: 60
+  spawnTime: 5.2
+  lifetime: 30
   canSpawn: 1

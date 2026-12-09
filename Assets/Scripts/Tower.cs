@@ -10,8 +10,6 @@ public class Tower : LevelElement {
 	[SerializeField] CircleCollider2D detectionArea;
     [SerializeField] private List<float> shootingAngles;
 	[SerializeField] private Dictionary<Material, int> cost;
-    [SerializeField] protected ParticleSystem placeParticlePrefab;
-    [SerializeField] protected Color placeParticleColor;
     [SerializeField] protected ParticleSystem hitParticlePrefab;
     [SerializeField] protected Color hitParticleColor;
     private bool canShoot;
@@ -19,7 +17,6 @@ public class Tower : LevelElement {
 	private Enemy2D target;
 
     void Start() {
-		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
         canShoot = true;
 		shootingAngles.Add(0);
     }
@@ -54,8 +51,42 @@ public class Tower : LevelElement {
 	{
 		if (enemy == null) return;
 		lookDirection = enemy.transform.position - transform.position;
-		lookDirection += enemy.GetComponent<Rigidbody2D>().linearVelocity * 0.6f;
+    	lookDirection = GetInterceptDirection(enemy, shootForce);
 		transform.eulerAngles = new Vector3(0, 0, -90 + Mathf.Atan2(lookDirection.y, lookDirection.x) * 180 / Mathf.PI);
+	}
+
+	protected Vector2 GetInterceptDirection(Enemy2D enemy, float bulletSpeed)
+	{
+		Vector2 towerPosition = transform.position;
+		Vector2 enemyPosition = enemy.transform.position;
+		Vector2 enemyVelocity = enemy.GetComponent<Rigidbody2D>().linearVelocity;
+
+		Vector2 relativePosition = enemyPosition - towerPosition;
+
+		float a = Vector2.Dot(enemyVelocity, enemyVelocity) - bulletSpeed * bulletSpeed;
+		float b = 2 * Vector2.Dot(relativePosition, enemyVelocity);
+		float c = Vector2.Dot(relativePosition, relativePosition);
+
+		float discriminant = b * b - 4 * a * c;
+
+		// No possible interception; aim directly at the enemy.
+		if (discriminant < 0)
+			return relativePosition.normalized;
+
+		float t1 = (-b + Mathf.Sqrt(discriminant)) / (2 * a);
+		float t2 = (-b - Mathf.Sqrt(discriminant)) / (2 * a);
+
+		float interceptTime = Mathf.Infinity;
+
+		if (t1 > 0) interceptTime = t1;
+		if (t2 > 0 && t2 < interceptTime) interceptTime = t2;
+
+		if (float.IsInfinity(interceptTime))
+			return relativePosition.normalized;
+
+		Vector2 interceptPosition = enemyPosition + enemyVelocity * interceptTime;
+
+		return (interceptPosition - towerPosition).normalized;
 	}
 
     protected virtual IEnumerator Shoot(Vector2 shootDirection,float shootForce){

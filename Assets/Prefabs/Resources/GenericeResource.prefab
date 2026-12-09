@@ -337,6 +337,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Resource
   occupiedTile: {fileID: 0}
   popupText: {fileID: 4924404041023844977}
+  placeParticlePrefab: {fileID: 3811887069733294684, guid: 2909f0a894c2a4cb9aab12c7478ae5c9, type: 3}
+  placeParticleColor: {r: 0, g: 0, b: 0, a: 0}
   capacity: 3
   material: 1
   materialPerHit: 1
