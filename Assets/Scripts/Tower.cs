@@ -2,14 +2,16 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class Tower : LevelElement {
+	[SerializeField] public String towerName;
     [SerializeField] private Bullet bulletPrefab;
-    [SerializeField] private int health, damage;
-    [SerializeField] private float reloadTime, shootForce;
+    [SerializeField] public int health, damage;
+    [SerializeField] public float reloadTime, shootForce;
 	[SerializeField] CircleCollider2D detectionArea;
-    [SerializeField] private List<float> shootingAngles;
-	[SerializeField] private Dictionary<Material, int> cost;
+    [SerializeField] public List<float> shootingAngles;
+	[SerializeField] protected Dictionary<Material, int> cost;
     [SerializeField] protected ParticleSystem hitParticlePrefab;
     [SerializeField] protected Color hitParticleColor;
     private bool canShoot;
@@ -167,4 +169,16 @@ public class Tower : LevelElement {
     {
         Destroy(gameObject);
     }
+
+	public float GetDetectionRange()
+	{
+		return detectionArea.radius;
+	}
+	
+	public bool canBeAfforded()
+	{
+		foreach (KeyValuePair<Material, int> materialCost in getCost())
+            if (Inventory.inventory[materialCost.Key] < materialCost.Value) return false;
+        return true;
+	}
 }

@@ -14,9 +14,10 @@ public abstract class LevelElement : MonoBehaviour
     void Awake()
     {
 		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
-        if (popupText == null) return;
-        textPosition = popupText.gameObject.transform.position;
-        textRotation = popupText.gameObject.transform.rotation;
+        if (popupText != null) {
+            textPosition = popupText.gameObject.transform.position;
+            textRotation = popupText.gameObject.transform.rotation;
+        }
     }
 
     void LateUpdate()
@@ -45,4 +46,9 @@ public abstract class LevelElement : MonoBehaviour
     {
         return;
     }
+
+	public Sprite GetSprite()
+	{
+		return GetComponent<SpriteRenderer>().sprite;
+	}
 }

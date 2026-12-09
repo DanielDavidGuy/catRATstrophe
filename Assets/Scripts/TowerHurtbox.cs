@@ -17,7 +17,6 @@ public class TowerHurtbox : MonoBehaviour
 
     protected IEnumerator TowerHit(Enemy2D enemy)
     {
-        Debug.Log("Ouch!");
         enemy.TakeDamage(1);
         tower.takeDamage();
         invulnerable = true;

@@ -37,7 +37,6 @@ public class TowerPlacer : MonoBehaviour
 
     void Update()
     {
-        updateSelection();
         Tile targetTile = tileSelector.selectedTile;
         LevelElement targetElement = targetTile.getElement();
         if (placeAction.WasPerformedThisFrame()) {
@@ -49,27 +48,11 @@ public class TowerPlacer : MonoBehaviour
     }
 
     private void placeTower(Tile tile) {
-        Tower tower = towerPrefabs[selectedTower];
-        if (!canAfford(tower)) return;
+        Tower tower = TowerSelector.selectedTower;
+        if (!tower.canBeAfforded()) return;
         tile.placeElement(tower).onHover();
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             Inventory.inventory[cost.Key] -= cost.Value;
         AudioHelper.PlaySoundWithRandomizedPitch(audioSource, placeSound, 0.9f, 1.1f);
-    }
-
-    private bool canAfford(Tower tower) {
-        foreach (KeyValuePair<Material, int> cost in tower.getCost())
-            if (Inventory.inventory[cost.Key] < cost.Value) return false;
-        return true;
-    }
-
-    private void updateSelection()
-    {
-        if (Keyboard.current == null) return;
-        for (int i = 0; i < towerPrefabs.Length; i++)
-        {
-            Key key = Key.Digit1 + i;
-            if (Keyboard.current[key].wasPressedThisFrame) selectedTower = i;
-        }
     }
 }
