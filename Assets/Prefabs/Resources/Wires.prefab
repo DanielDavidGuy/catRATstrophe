@@ -49,16 +49,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 582912930121afc459db882cc4c2d837, type: 3}
+    - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.b
-      value: 0.6509434
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.g
-      value: 0.6509434
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.r
-      value: 0.6509434
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: hitSound

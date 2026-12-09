@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5567b00050fbbc54fa481ceed6d077e4
+guid: 6c7bde2ef607eee439a131f55420e401
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4225733851472005358
-    second: slingshot_empty_0
+      213: -3996646651961770557
+    second: slingshot_empty2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: slingshot_empty_0
+      name: slingshot_empty2_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 12
-        height: 13
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ee8055c8c82d4aa30800000000000000
-      internalID: 4225733851472005358
+      spriteID: 3cd70119b0f0988c0800000000000000
+      internalID: -3996646651961770557
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      slingshot_empty_0: 4225733851472005358
+      slingshot_empty2_0: -3996646651961770557
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

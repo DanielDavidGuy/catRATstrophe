@@ -50,11 +50,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3837637390348267119, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Color.r

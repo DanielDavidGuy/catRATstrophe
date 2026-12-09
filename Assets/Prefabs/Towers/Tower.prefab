@@ -155,7 +155,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 5567b00050fbbc54fa481ceed6d077e4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c7bde2ef607eee439a131f55420e401, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -182,6 +182,8 @@ MonoBehaviour:
   popupText: {fileID: 933000296185349940}
   placeParticlePrefab: {fileID: 3811887069733294684, guid: 2909f0a894c2a4cb9aab12c7478ae5c9, type: 3}
   placeParticleColor: {r: 1, g: 0, b: 0, a: 0.5019608}
+  towerName: 
+  description: 
   bulletPrefab: {fileID: 8300910519116636012, guid: 0290bacc25d0044488f8b0f8186e6e12, type: 3}
   health: 3
   damage: 1
