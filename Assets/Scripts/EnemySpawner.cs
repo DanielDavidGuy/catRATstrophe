@@ -5,11 +5,14 @@ using System.Collections.Generic;
 public class EnemySpawner : LevelElement
 {
     [SerializeField] private Enemy2D enemyPrefab;
+    [SerializeField] private Waypoint waypointPrefab;
     [SerializeField] private float spawnTime, spawnTimeVariance, lifetime;
     [SerializeField] private bool canSpawn;
+    private Waypoint routeStartWaypoint;
     
     void Start()
     {
+        CreateRoute();
         StartCoroutine(DespawnAfterTime());
     }
 
@@ -60,12 +63,11 @@ public class EnemySpawner : LevelElement
             return false;
         }
 
-        Waypoint startWaypoint = FindNearbyWaypoint();
-        if (startWaypoint == null)
+        if (routeStartWaypoint == null)
             return true;
 
         HashSet<Waypoint> visited = new HashSet<Waypoint>();
-        Waypoint waypoint = startWaypoint;
+        Waypoint waypoint = routeStartWaypoint;
         while (waypoint != null)
         {
             if (!waypoint.CompareTag("Waypoint"))
@@ -87,12 +89,113 @@ public class EnemySpawner : LevelElement
         return true;
     }
 
-    private Waypoint FindNearbyWaypoint()
+    private void CreateRoute()
+    {
+        GameObject baseObject = GameObject.FindGameObjectWithTag("Base");
+        if (baseObject == null)
+        {
+            Debug.LogError("No GameObject with the Base tag was found.", this);
+            return;
+        }
+
+        Waypoint nearbyWaypoint = FindNearbyWaypoint(Random.Range(0f, 20f));
+        Vector3 destination = nearbyWaypoint != null
+            ? nearbyWaypoint.transform.position
+            : baseObject.transform.position;
+        int waypointCount = nearbyWaypoint != null
+            ? Random.Range(1, 3)
+            : Random.Range(2, 4);
+
+        if (waypointPrefab == null)
+        {
+            Debug.LogError("Waypoint prefab is not assigned.", this);
+            return;
+        }
+
+        GridManager grid = FindAnyObjectByType<GridManager>();
+        if (grid == null)
+        {
+            Debug.LogError("No GridManager was found while creating a waypoint route.", this);
+            return;
+        }
+
+        List<Vector3> walkablePositions = GetWalkablePositions(grid);
+        if (walkablePositions.Count == 0)
+        {
+            Debug.LogError("No walkable tiles were found while creating a waypoint route.", this);
+            return;
+        }
+
+        Vector3 startPosition = transform.position;
+        Vector2 direction = ((Vector2)destination - (Vector2)startPosition).normalized;
+        if (direction.sqrMagnitude < 0.001f)
+            direction = Random.insideUnitCircle.normalized;
+
+        Vector2 perpendicular = new Vector2(-direction.y, direction.x);
+        Waypoint previousWaypoint = null;
+        bool connectedToExistingRoute = false;
+
+        for (int i = 0; i < waypointCount; i++)
+        {
+            float progress = (i + 1f) / (waypointCount + 1f);
+            float side = (i % 2 == 0 ? 1f : -1f) * Random.Range(1.25f, 2.5f);
+            float forwardOffset = Random.Range(-0.75f, 0.75f);
+            Vector3 position = Vector2.Lerp(startPosition, destination, progress)
+                + perpendicular * side
+                + direction * forwardOffset;
+            position = FindClosestWalkablePosition(position, grid, walkablePositions);
+
+            Waypoint waypoint = FindNearbyWaypoint(position, 1.5f);
+            if (waypoint != null)
+            {
+                if (previousWaypoint == null)
+                {
+                    routeStartWaypoint = waypoint;
+                }
+                else if (WouldCreateCycle(previousWaypoint, waypoint))
+                {
+                    break;
+                }
+                else
+                {
+                    previousWaypoint.SetNextWaypoint(waypoint);
+                    previousWaypoint = waypoint;
+                }
+
+                connectedToExistingRoute = true;
+                break;
+            }
+
+            waypoint = Instantiate(waypointPrefab, position, Quaternion.identity);
+            if (previousWaypoint == null)
+                routeStartWaypoint = waypoint;
+            else
+                previousWaypoint.SetNextWaypoint(waypoint);
+
+            previousWaypoint = waypoint;
+        }
+
+        if (nearbyWaypoint != null &&
+            !connectedToExistingRoute &&
+            previousWaypoint != null &&
+            previousWaypoint != nearbyWaypoint &&
+            !WouldCreateCycle(previousWaypoint, nearbyWaypoint))
+            previousWaypoint.SetNextWaypoint(nearbyWaypoint);
+
+        if (routeStartWaypoint != null)
+            routeStartWaypoint.AddReference();
+    }
+
+    private Waypoint FindNearbyWaypoint(float threshold)
+    {
+        return FindNearbyWaypoint(transform.position, threshold);
+    }
+
+    private Waypoint FindNearbyWaypoint(Vector3 position, float threshold)
     {
         GameObject[] waypointObjects = GameObject.FindGameObjectsWithTag("Waypoint");
         Waypoint closestWaypoint = null;
-        float closestDistanceSquared = 1f;
-        Vector3 spawnerPosition = transform.position;
+        float closestDistanceSquared = threshold * threshold;
 
         foreach (GameObject waypointObject in waypointObjects)
         {
@@ -100,8 +203,8 @@ public class EnemySpawner : LevelElement
             if (waypoint == null)
                 continue;
 
-            float distanceSquared = (waypoint.transform.position - spawnerPosition).sqrMagnitude;
-            if (distanceSquared <= closestDistanceSquared)
+            float distanceSquared = (waypoint.transform.position - position).sqrMagnitude;
+            if (distanceSquared < closestDistanceSquared)
             {
                 closestWaypoint = waypoint;
                 closestDistanceSquared = distanceSquared;
@@ -111,10 +214,74 @@ public class EnemySpawner : LevelElement
         return closestWaypoint;
     }
 
+    private bool WouldCreateCycle(Waypoint source, Waypoint target)
+    {
+        HashSet<Waypoint> visited = new HashSet<Waypoint>();
+        Waypoint waypoint = target;
+        while (waypoint != null && visited.Add(waypoint))
+        {
+            if (waypoint == source)
+                return true;
+
+            waypoint = waypoint.NextWaypoint;
+        }
+
+        return waypoint != null;
+    }
+
+    private List<Vector3> GetWalkablePositions(GridManager grid)
+    {
+        List<Vector3> positions = new List<Vector3>();
+
+        HashSet<Vector3Int> visitedCells = new HashSet<Vector3Int>();
+        Tile[] tiles = FindObjectsByType<Tile>();
+        foreach (Tile tile in tiles)
+        {
+            Vector3Int cell = grid.WorldToCell(tile.transform.position);
+            if (visitedCells.Add(cell) && grid.IsWalkable(cell))
+                positions.Add(grid.CellToWorldCenter(cell));
+        }
+
+        return positions;
+    }
+
+    private Vector3 FindClosestWalkablePosition(
+        Vector3 position,
+        GridManager grid,
+        List<Vector3> walkablePositions)
+    {
+        Vector3Int cell = grid.WorldToCell(position);
+        if (grid.IsWalkable(cell))
+            return grid.CellToWorldCenter(cell);
+
+        Vector3 closestPosition = walkablePositions[0];
+        float closestDistanceSquared = (closestPosition - position).sqrMagnitude;
+        for (int i = 1; i < walkablePositions.Count; i++)
+        {
+            float distanceSquared = (walkablePositions[i] - position).sqrMagnitude;
+            if (distanceSquared < closestDistanceSquared)
+            {
+                closestPosition = walkablePositions[i];
+                closestDistanceSquared = distanceSquared;
+            }
+        }
+
+        return closestPosition;
+    }
+
     private IEnumerator DespawnAfterTime()
     {
         yield return new WaitForSeconds(lifetime);
 		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
         Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (routeStartWaypoint != null)
+        {
+            routeStartWaypoint.ReleaseReference();
+            routeStartWaypoint = null;
+        }
     }
 }
