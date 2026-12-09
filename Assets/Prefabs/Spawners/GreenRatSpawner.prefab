@@ -15,7 +15,7 @@ PrefabInstance:
     - target: {fileID: 3745674857883137186, guid: 286a49ae2487d4a6d9151acbab1f880d, type: 3}
       propertyPath: enemyPrefab
       value: 
-      objectReference: {fileID: 8729245508865718201, guid: cdec984420d274923a3f03a00249e474, type: 3}
+      objectReference: {fileID: 2998083474881041083, guid: d61020a8313924c9dac34a99d79b8507, type: 3}
     - target: {fileID: 9127251767695724000, guid: 286a49ae2487d4a6d9151acbab1f880d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

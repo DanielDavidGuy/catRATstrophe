@@ -157,16 +157,7 @@ public class Tower : LevelElement {
         Scrap();
     }
 
-	void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.TryGetComponent<Enemy2D>(out Enemy2D enemy))
-        {
-            enemy.Die();
-            takeDamage();
-        }
-    }
-
-    void takeDamage()
+    public void takeDamage()
     {
 		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
         if (--health <= 0) Die();
