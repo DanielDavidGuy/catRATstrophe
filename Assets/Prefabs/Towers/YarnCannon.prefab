@@ -52,6 +52,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5262707773622062883, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262707773622062883, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262707773622062883, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262707773622062883, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6661096920465618358, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_Radius
       value: 8
@@ -94,6 +110,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[1].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7650282738049873098, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7650282738049873098, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7650282738049873098, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: aa99ba61f46ea2d4188397cf36b2d3be, type: 3}
+    - target: {fileID: 7650282738049873098, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

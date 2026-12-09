@@ -49,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
 	{
         if (moveDirection == Vector2.zero) return;
         currentDirection = moveDirection;
+		transform.eulerAngles = new Vector3(0, 0, -90 + Mathf.Atan2(moveDirection.y, moveDirection.x) * 180 / Mathf.PI);
 	}
 	void Update()
 	{

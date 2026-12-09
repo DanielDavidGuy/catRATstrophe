@@ -8,8 +8,8 @@ public class GridManager : MonoBehaviour
 
     [SerializeField] private LayerMask obstacleLayer;
     // [SerializeField] private float nodeRadius = 0.4f;
-    [SerializeField] private float cellSize = 2f;
-    [SerializeField] private Vector2 gridOrigin = new Vector2(-8, -4);
+    [SerializeField] private float cellSize = 1f;
+    [SerializeField] private Vector2 gridOrigin = new Vector2(-13, -8);
 
     [System.Obsolete]
     void Awake()

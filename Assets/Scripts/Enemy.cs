@@ -17,7 +17,7 @@ public class Enemy2D : MonoBehaviour
     [SerializeField] private List<TargetEntry> targets = new List<TargetEntry>();
     private List<Vector3> path;
     private int currentPathIndex;
-    [SerializeField] private float targetThreshold = 0.2f;
+    [SerializeField] private float targetThreshold = 0.5f;
     private GridManager grid;
     private Vector3Int lastTargetCell;
     private bool hasLastTargetCell;
@@ -52,14 +52,15 @@ public class Enemy2D : MonoBehaviour
     {
         Enemies.Add(this);
         pathfinder = FindAnyObjectByType<Pathfinder>();
-        grid = FindAnyObjectByType<GridManager>();
         if (!pathfinder) Debug.LogWarning("No pathfinder in enemy");
+        grid = FindAnyObjectByType<GridManager>();
     }
 
     void Start()
     {
         currentHealth = health;
         rb = GetComponent<Rigidbody2D>();
+        targetThreshold += rb.GetComponent<Collider2D>().bounds.extents.magnitude / 2;
         RecalculatePath();
     }
 
@@ -140,31 +141,24 @@ public class Enemy2D : MonoBehaviour
 
         Vector2 currentPos = rb.position;
 
-        while (currentPathIndex < path.Count - 1)
+        if (currentPathIndex < path.Count &&
+            Vector2.Distance(currentPos, path[currentPathIndex]) <= targetThreshold)
         {
-            float currentDistance = Vector2.Distance(
-                currentPos, path[currentPathIndex]
-            );
+            // currentPos = path[currentPathIndex];
+            // rb.position = currentPos;
+            currentPathIndex++;
+        }
 
-            float nextDistance = Vector2.Distance(
-                currentPos, path[currentPathIndex + 1]
-            );
-
-            if (nextDistance < currentDistance)
-                currentPathIndex++;
-            else
-                break;
+        if (currentPathIndex >= path.Count)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
         }
 
         Vector2 targetPos = path[currentPathIndex];
         Vector2 direction = (targetPos - currentPos).normalized;
 
         rb.linearVelocity = direction * moveSpeed;
-
-        if (Vector2.Distance(currentPos, targetPos) <= targetThreshold)
-        {
-            currentPathIndex++;
-        }
 
         if (rb.linearVelocity.sqrMagnitude > 0.01f)
         {
