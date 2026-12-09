@@ -124,7 +124,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1f);
         FoodBowl.instance.Explode();
         yield return new WaitForSecondsRealtime(2f);
-        StartCoroutine(GameManager.instance.TransitionTo("TitleScreen"));
+        GameManager.instance.TransitionTo("TitleScreen");
     }
 
     public IEnumerator ZoomIn(float targetSize, float smoothTime)

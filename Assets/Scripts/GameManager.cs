@@ -18,8 +18,12 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    // Update is called once per frame
-    public IEnumerator TransitionTo(string sceneName)
+    public void TransitionTo(string sceneName)
+    {
+        StartCoroutine(TransitionCoroutine(sceneName));
+    }
+
+    protected IEnumerator TransitionCoroutine(string sceneName)
     {
         yield return PersistentUI.instance.FadeScreen(1f, 0.3f);
         yield return new WaitForSecondsRealtime(1f);
