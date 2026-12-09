@@ -58,6 +58,9 @@ TagManager:
   - name: Player
     uniqueID: 1849048437
     locked: 0
+  - name: Particles
+    uniqueID: 3635719721
+    locked: 0
   - name: Tooltips
     uniqueID: 2577830095
     locked: 0

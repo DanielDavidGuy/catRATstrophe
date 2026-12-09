@@ -112,6 +112,9 @@ MonoBehaviour:
   spriteRenderer: {fileID: 564265483123110093}
   highlightTile: {fileID: 2478760051671962077}
   startingElement: {fileID: 0}
+  overrideOccupied: 0
+  levelElement: {fileID: 0}
+  neighbors: []
 --- !u!61 &6043609340762024425
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -237,7 +240,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -2144182505
   m_SortingLayer: 1
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.2509804}

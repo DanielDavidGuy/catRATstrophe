@@ -2,7 +2,17 @@ using UnityEngine;
 
 public class FoodBowl : MonoBehaviour
 {
-    [SerializeField] public int health;
+    public static FoodBowl instance;
+    [SerializeField] public int startingHealth;
+    [SerializeField] public HealthCarpet healthCarpet;
+    public int health;
+
+    void Awake()
+    {
+        if (instance == null) instance = this;
+        health = startingHealth;
+        healthCarpet.UpdateSprite(health);
+    }
 
     // Update is called once per frame
     void OnCollisionEnter2D(Collision2D collision)
@@ -17,6 +27,7 @@ public class FoodBowl : MonoBehaviour
     void takeDamage()
     {
         health--;
+        healthCarpet.UpdateSprite(health);
         if (health <= 0)
         {
             Die();
