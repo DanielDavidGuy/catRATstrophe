@@ -3,28 +3,39 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelManager : MonoBehaviour
 {
     private float initialTime;
     public static float gameTime;
+    public static LevelManager instance;
     [SerializeField] RandomSpawner randomSpawner;
     [SerializeField] Dictionary<EnemySpawner, int> spawnerReference;
     [SerializeField] Dictionary<Resource, int> resourceReference;
     [SerializeField] protected float enemySpawnTime, resourceSpawnTime;
+    [SerializeField] protected AudioSource backgroundMusic;
+    [SerializeField] protected RawImage screenCover;
     private float lastEnemySpawnTime, lastResourceSpawnTime;
     private Dictionary<int, List<EnemySpawner>> spawnersByScore = new Dictionary<int, List<EnemySpawner>>();
     private Dictionary<int, List<Resource>> resourcesByScore = new Dictionary<int, List<Resource>>();
     public int currentScore = 1;
+    public static bool gameOn;
+
+    void Awake()
+    {
+        instance = this;
+    }
 
     void Start()
     {
         initialTime = Time.time;
+        gameOn = true;
         GroupDictionary<EnemySpawner>(spawnerReference, spawnersByScore);
         GroupDictionary<Resource>(resourceReference, resourcesByScore);
     }
 
-    void Update()
+    void FixedUpdate()
     {
         gameTime = Time.time - initialTime;
         currentScore = calculateCurrentScore();
@@ -100,5 +111,85 @@ public class LevelManager : MonoBehaviour
         float oscillation = 0.5f + 0.5f * Mathf.Sin(phase);
 
         return (int)Math.Ceiling(maxScore * oscillation);
+    }
+
+    public IEnumerator EndGame()
+    {
+        Debug.Log("Food bowl died.");
+        Time.timeScale = 0f;
+        Coroutine zoom = StartCoroutine(ZoomIn(2f, 0.3f));
+        Coroutine fadeMusic = StartCoroutine(FadeMusic(0f, 0.3f));
+        yield return zoom;
+        yield return fadeMusic;
+        yield return new WaitForSecondsRealtime(1f);
+        FoodBowl.instance.Explode();
+        yield return new WaitForSecondsRealtime(2f);
+        Coroutine fadeScreen = StartCoroutine(FadeScreen(1f, 0.3f));
+        yield return fadeScreen;
+    }
+
+    public IEnumerator ZoomIn(float targetSize, float smoothTime)
+    {
+        float currentVelocity = 0f;
+
+        while (Mathf.Abs(Camera.main.orthographicSize - targetSize) > 0.01f)
+        {
+            Camera.main.orthographicSize = Mathf.SmoothDamp(
+                Camera.main.orthographicSize,
+                targetSize,
+                ref currentVelocity,
+                smoothTime,
+                Mathf.Infinity,
+                Time.unscaledDeltaTime
+            );
+            yield return null;
+        }
+
+        Camera.main.orthographicSize = targetSize;
+    }
+
+    public IEnumerator FadeMusic(float targetVolume, float smoothTime)
+    {
+        float velocity = 0f;
+
+        while (Mathf.Abs(backgroundMusic.volume - targetVolume) > 0.01f)
+        {
+            backgroundMusic.volume = Mathf.SmoothDamp(
+                backgroundMusic.volume,
+                targetVolume,
+                ref velocity,
+                smoothTime,
+                Mathf.Infinity,
+                Time.unscaledDeltaTime
+            );
+            yield return null;
+        }
+
+        backgroundMusic.volume = targetVolume;
+    }
+
+    public IEnumerator FadeScreen(float targetAlpha, float smoothTime)
+    {
+        float velocity = 0f;
+        Color coverColor = screenCover.color;
+
+        while (Mathf.Abs(coverColor.a - targetAlpha) > 0.01f)
+        {
+            coverColor.a = Mathf.SmoothDamp(
+                coverColor.a,
+                targetAlpha,
+                ref velocity,
+                smoothTime,
+                Mathf.Infinity,
+                Time.unscaledDeltaTime
+            );
+
+            screenCover.color = coverColor;
+
+            yield return null;
+        }
+
+        coverColor.a = targetAlpha;
+        screenCover.color = coverColor;
     }
 }

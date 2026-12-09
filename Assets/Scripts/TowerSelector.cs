@@ -19,6 +19,7 @@ public class TowerSelector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!LevelManager.gameOn) return;
         updateSelection();
     }
 

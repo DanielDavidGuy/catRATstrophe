@@ -60,6 +60,7 @@ public class TowerSlot : MonoBehaviour
 
     void Update()
     {
+        if (!LevelManager.gameOn) return;
         if (tower.canBeAfforded()) spriteRenderer.color = affordColor;
         else spriteRenderer.color = cannotAffordColor;
     }
