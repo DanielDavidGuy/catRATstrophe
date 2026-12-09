@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3811887069733294684}
   - component: {fileID: 6602576623497031824}
   m_Layer: 0
-  m_Name: HitParticle 1
+  m_Name: DefeatParticle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
