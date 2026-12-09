@@ -7,7 +7,7 @@ public class GridManager : MonoBehaviour
         new Dictionary<Vector3Int, Tile>();
 
     [SerializeField] private LayerMask obstacleLayer;
-    [SerializeField] private float nodeRadius = 0.4f;
+    // [SerializeField] private float nodeRadius = 0.4f;
     [SerializeField] private float cellSize = 2f;
     [SerializeField] private Vector2 gridOrigin = new Vector2(-8, -4);
 

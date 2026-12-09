@@ -1,10 +1,10 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class Bullet : MonoBehaviour
 {
-    private int hitDamage;
-    [SerializeField] private int health;
+    private float hitDamage;
     [SerializeField] private float lifetime;
 	private string target;
 	protected Rigidbody2D rb;
@@ -32,9 +32,11 @@ public class Bullet : MonoBehaviour
 
 	void OnTriggerEnter2D(Collider2D other) {
 		if (other.tag == target) {
-			other.GetComponent<Enemy2D>().TakeDamage(hitDamage);
-			health--;
-			if (health <= 0) Die();
+			Enemy2D enemy = other.GetComponent<Enemy2D>();
+			float damageToDeal = Math.Min(enemy.getCurrentHealth(), hitDamage);
+			enemy.TakeDamage(damageToDeal);
+			hitDamage -= damageToDeal;
+			if (hitDamage <= 0) Die();
 		}
 	}
 

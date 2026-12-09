@@ -273,6 +273,11 @@ public class Enemy2D : MonoBehaviour
             RecalculatePath();
     }
 
+    public float getCurrentHealth()
+    {
+        return currentHealth;
+    }
+
     public void TakeDamage(float damageAmount)
     {
         currentHealth -= damageAmount;

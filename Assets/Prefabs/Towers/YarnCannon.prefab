@@ -57,13 +57,25 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: damage
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: towerName
       value: Yarn Cannon
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: reloadTime
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: description
+      value: Has a slow fire rate but massive damage
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: bulletPrefab
       value: 
-      objectReference: {fileID: 8300910519116636012, guid: ef71e2a5251a04932811edb38a019677, type: 3}
+      objectReference: {fileID: 8300910519116636012, guid: 0290bacc25d0044488f8b0f8186e6e12, type: 3}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.size
       value: 2
@@ -78,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[0].value
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[1].value

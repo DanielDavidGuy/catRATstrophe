@@ -2,15 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum TowerStat { Damage, Angles, Health, FireRate, ShootForce, Range }
+public enum TowerStat { Damage, Angles, Health, FireRate }
 
 public class TowerSlot : MonoBehaviour
 {
     [SerializeField] public Tower tower;
     [SerializeField] protected SpriteRenderer towerSpriteRenderer;
     [SerializeField] protected Color affordColor, cannotAffordColor;
-    [SerializeField] protected bool startSelected;
-    [NonSerialized] public String towerName;
+    [NonSerialized] public string towerName, towerDescription;
     [NonSerialized] public Dictionary<TowerStat, float> towerStats;
     [NonSerialized] public Dictionary<Material, int> towerCost;
     public static Dictionary<TowerStat, float> maxStat;
@@ -19,6 +18,7 @@ public class TowerSlot : MonoBehaviour
     void Start()
     {
         towerName = tower.towerName;
+        towerDescription = tower.description;
         towerStats = getStats(tower);
         towerCost = tower.getCost();
         updateMaxStats();
@@ -38,9 +38,7 @@ public class TowerSlot : MonoBehaviour
             {TowerStat.Damage, tower.damage},
             {TowerStat.Angles, tower.shootingAngles.Count + 1},
             {TowerStat.Health, tower.health},
-            {TowerStat.FireRate, tower.reloadTime},
-            {TowerStat.ShootForce, tower.shootForce},
-            {TowerStat.Range, tower.GetDetectionRange()},
+            {TowerStat.FireRate, 1f / tower.reloadTime},
         };
     }
     

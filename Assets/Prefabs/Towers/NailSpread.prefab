@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7905229395302307827
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1183889638755870897, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_Name
+      value: NailSpread
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6661096920465618358, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: m_Radius
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: towerName
+      value: Nail Shooter 2???
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: reloadTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: description
+      value: Shoots in eight directions around itself
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: cost.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: cost.Array.data[0].key
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: cost.Array.data[1].key
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: cost.Array.data[0].value
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: cost.Array.data[1].value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: shootingAngles.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[0]'
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[1]'
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[2]'
+      value: 135
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[3]'
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[4]'
+      value: 225
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[5]'
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[6]'
+      value: 315
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: 'shootingAngles.Array.data[7]'
+      value: 315
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}

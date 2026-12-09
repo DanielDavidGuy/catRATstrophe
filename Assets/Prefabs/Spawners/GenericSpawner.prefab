@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   occupiedTile: {fileID: 0}
   popupText: {fileID: 0}
-  placeParticlePrefab: {fileID: 3811887069733294684, guid: 2909f0a894c2a4cb9aab12c7478ae5c9, type: 3}
+  placeParticlePrefab: {fileID: 3811887069733294684, guid: 795a7a2073a024666bbbd6abeb80322f, type: 3}
   placeParticleColor: {r: 0.6603774, g: 0.3797689, b: 0.15886435, a: 1}
   enemyPrefab: {fileID: 0}
   spawnTime: 4

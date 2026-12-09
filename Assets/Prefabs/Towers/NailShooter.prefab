@@ -65,6 +65,10 @@ PrefabInstance:
       value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: description
+      value: Rapidly shoots weak nails at its target
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[0].key
       value: 1
       objectReference: {fileID: 0}

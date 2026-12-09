@@ -5,7 +5,8 @@ using System.Linq;
 using System;
 
 public class Tower : LevelElement {
-	[SerializeField] public String towerName;
+	[SerializeField] public string towerName;
+	[SerializeField] public string description;
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] public int health, damage;
     [SerializeField] public float reloadTime, shootForce;

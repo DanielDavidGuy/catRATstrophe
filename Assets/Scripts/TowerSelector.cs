@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class TowerSelector : MonoBehaviour
 {
     [SerializeField] Transform towerCursor;
+    [SerializeField] TowerSelectorPopup towerSelectorPopup;
     protected TowerSlot[] towerSlots;
     protected int index = 0;
     public static Tower selectedTower;
@@ -27,16 +28,20 @@ public class TowerSelector : MonoBehaviour
         for (int i = 0; i < towerSlots.Length; i++)
         {
             Key key = Key.Digit1 + i;
-            if (Keyboard.current[key].wasPressedThisFrame) SelectTower(i);
+            if (Keyboard.current[key].wasPressedThisFrame) {
+                towerSelectorPopup.showPopup(SelectTower(i));
+            }
         }
     }
 
-    private void SelectTower(int i)
+    private TowerSlot SelectTower(int i)
     {
         index = i;
-        towerSlots[i].Select();
-        StartCoroutine(LerpTowerCursor(towerSlots[i].gameObject.transform.position, 0.05f));
-        selectedTower = towerSlots[i].tower;
+        TowerSlot selectedTowerSlot = towerSlots[i];
+        selectedTowerSlot.Select();
+        StartCoroutine(LerpTowerCursor(selectedTowerSlot.gameObject.transform.position, 0.05f));
+        selectedTower = selectedTowerSlot.tower;
+        return selectedTowerSlot;
     }
 
     IEnumerator LerpTowerCursor(Vector3 target, float timeToMove)
