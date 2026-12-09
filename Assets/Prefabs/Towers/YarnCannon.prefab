@@ -97,6 +97,30 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: hitParticleColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: hitParticleColor.g
+      value: 0.3137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: hitParticleColor.r
+      value: 0.2784314
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: placeParticleColor.b
+      value: 0.32941177
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: placeParticleColor.g
+      value: 0.31764707
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: placeParticleColor.r
+      value: 0.2784314
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[0].key
       value: 0
       objectReference: {fileID: 0}

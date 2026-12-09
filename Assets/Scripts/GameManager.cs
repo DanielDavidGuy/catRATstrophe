@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
         yield return PersistentUI.instance.FadeScreen(1f, 0.3f);
         yield return new WaitForSecondsRealtime(1f);
         SceneManager.LoadScene(sceneName);
+        Time.timeScale = 1f;
         yield return PersistentUI.instance.FadeScreen(0f, 0.3f);
     }
 }

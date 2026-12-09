@@ -74,23 +74,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.b
-      value: 0
+      value: 0.8156863
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.g
-      value: 0
+      value: 0.31764707
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.r
-      value: 1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: placeParticleColor.a
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
+      propertyPath: placeParticleColor.b
+      value: 0.8156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
+      propertyPath: placeParticleColor.g
+      value: 0.31764707
+      objectReference: {fileID: 0}
+    - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: placeParticleColor.r
-      value: 1
+      value: 0.20784314
       objectReference: {fileID: 0}
     - target: {fileID: 8523960746758150674, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: m_Name
