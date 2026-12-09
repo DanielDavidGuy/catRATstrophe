@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class EnemySpawner : LevelElement
 {
     [SerializeField] private Enemy2D enemyPrefab;
-    [SerializeField] private float spawnTime, lifetime;
+    [SerializeField] private float spawnTime, spawnTimeVariance, lifetime;
     [SerializeField] private bool canSpawn;
     
     void Start()
@@ -22,10 +22,11 @@ public class EnemySpawner : LevelElement
     protected virtual IEnumerator Spawn(Vector2 spawnDirection)
     {
         canSpawn = false;
+        float nextSpawnTime = spawnTime + Random.Range(spawnTime - spawnTimeVariance, spawnTime + spawnTimeVariance);
 
         if (!TryGetRoute(out List<Waypoint> waypoints, out GameObject baseObject))
         {
-            yield return new WaitForSeconds(spawnTime);
+            yield return new WaitForSeconds(nextSpawnTime);
             canSpawn = true;
             yield break;
         }
@@ -38,7 +39,7 @@ public class EnemySpawner : LevelElement
         for (int i = waypoints.Count - 1; i >= 0; i--)
             newEnemy.PushTarget(waypoints[i].gameObject);
 
-        yield return new WaitForSeconds(spawnTime);
+        yield return new WaitForSeconds(nextSpawnTime);
         canSpawn = true;
     }
 

@@ -13,10 +13,10 @@ public abstract class LevelElement : MonoBehaviour
 
     void Awake()
     {
+		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
         if (popupText == null) return;
         textPosition = popupText.gameObject.transform.position;
         textRotation = popupText.gameObject.transform.rotation;
-		ParticleHelper.playParticle(placeParticlePrefab, transform.position, placeParticleColor);
     }
 
     void LateUpdate()
