@@ -2088,8 +2088,8 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 128
-  cellSize: 2
-  gridOrigin: {x: -8, y: -4}
+  cellSize: 1
+  gridOrigin: {x: -13, y: -8}
 --- !u!1 &175303443
 GameObject:
   m_ObjectHideFlags: 0

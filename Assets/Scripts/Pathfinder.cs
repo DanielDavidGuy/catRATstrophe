@@ -15,7 +15,7 @@ public class Pathfinder : MonoBehaviour
         public Vector3Int cell;
         public Node parent;
         public int gCost = int.MaxValue; // dist from start
-        public int hCost; // h(), manhattan for now
+        public int hCost; // h()
         public int FCost() { return gCost + hCost; }
 
         public Node(Vector3Int cell) { this.cell = cell; }
@@ -131,6 +131,7 @@ public class Pathfinder : MonoBehaviour
             current = current.parent;
         }
         path.Reverse();
+        path.Insert(0, grid.CellToWorldCenter(startNode.cell));
         return path;
     }
 
