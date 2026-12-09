@@ -110,6 +110,7 @@ MonoBehaviour:
   placeParticlePrefab: {fileID: 3811887069733294684, guid: 795a7a2073a024666bbbd6abeb80322f, type: 3}
   placeParticleColor: {r: 0.6603774, g: 0.3797689, b: 0.15886435, a: 1}
   enemyPrefab: {fileID: 0}
+  waypointPrefab: {fileID: 228826519203029263, guid: e53f47f3baa48bd4bb380f7aa0e4a678, type: 3}
   spawnTime: 4
   spawnTimeVariance: 2
   lifetime: 30
