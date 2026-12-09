@@ -37,6 +37,7 @@ public class TowerPlacer : MonoBehaviour
 
     void Update()
     {
+        if (!LevelManager.gameOn) return;
         Tile targetTile = tileSelector.selectedTile;
         LevelElement targetElement = targetTile.getElement();
         if (placeAction.WasPerformedThisFrame()) {

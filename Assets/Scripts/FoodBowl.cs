@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class FoodBowl : MonoBehaviour
@@ -5,6 +6,9 @@ public class FoodBowl : MonoBehaviour
     public static FoodBowl instance;
     [SerializeField] public int startingHealth;
     [SerializeField] public HealthCarpet healthCarpet;
+    [SerializeField] public ParticleSystem explodeParticle;
+    [SerializeField] public Color particleColor;
+    protected SpriteRenderer spriteRenderer;
     public int health;
 
     void Awake()
@@ -12,6 +16,7 @@ public class FoodBowl : MonoBehaviour
         if (instance == null) instance = this;
         health = startingHealth;
         healthCarpet.UpdateSprite(health);
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -36,7 +41,15 @@ public class FoodBowl : MonoBehaviour
 
     void Die()
     {
-        // Destroy(gameObject); // don't destroy this
-        Debug.Log("Food bowl died.");
+        StartCoroutine(LevelManager.instance.EndGame());
+    }
+
+    public void Explode()
+    {
+        ParticleSystem particle = ParticleHelper.playParticle(explodeParticle, transform.position, particleColor);
+        var main = particle.main;
+        main.useUnscaledTime = true;
+        particle.Play();
+        spriteRenderer.enabled = false;
     }
 }
