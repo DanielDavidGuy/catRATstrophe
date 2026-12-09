@@ -25788,7 +25788,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5e68ed5196214484b3996d6718ae1f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  startingHealth: 1
+  startingHealth: 20
   healthCarpet: {fileID: 1921729997}
   explodeParticle: {fileID: 3811887069733294684, guid: 4fe5f018b7685460aa01cf9c3739ecb9, type: 3}
   particleColor: {r: 0.3523022, g: 0, b: 1, a: 1}
