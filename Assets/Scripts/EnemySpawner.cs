@@ -133,6 +133,7 @@ public class EnemySpawner : LevelElement
 
         Vector2 perpendicular = new Vector2(-direction.y, direction.x);
         Waypoint previousWaypoint = null;
+        bool connectedToExistingRoute = false;
 
         for (int i = 0; i < waypointCount; i++)
         {
@@ -144,7 +145,28 @@ public class EnemySpawner : LevelElement
                 + direction * forwardOffset;
             position = FindClosestWalkablePosition(position, grid, walkablePositions);
 
-            Waypoint waypoint = Instantiate(waypointPrefab, position, Quaternion.identity);
+            Waypoint waypoint = FindNearbyWaypoint(position, 1.5f);
+            if (waypoint != null)
+            {
+                if (previousWaypoint == null)
+                {
+                    routeStartWaypoint = waypoint;
+                }
+                else if (WouldCreateCycle(previousWaypoint, waypoint))
+                {
+                    break;
+                }
+                else
+                {
+                    previousWaypoint.SetNextWaypoint(waypoint);
+                    previousWaypoint = waypoint;
+                }
+
+                connectedToExistingRoute = true;
+                break;
+            }
+
+            waypoint = Instantiate(waypointPrefab, position, Quaternion.identity);
             if (previousWaypoint == null)
                 routeStartWaypoint = waypoint;
             else
@@ -153,18 +175,27 @@ public class EnemySpawner : LevelElement
             previousWaypoint = waypoint;
         }
 
-        if (nearbyWaypoint != null)
+        if (nearbyWaypoint != null &&
+            !connectedToExistingRoute &&
+            previousWaypoint != null &&
+            previousWaypoint != nearbyWaypoint &&
+            !WouldCreateCycle(previousWaypoint, nearbyWaypoint))
             previousWaypoint.SetNextWaypoint(nearbyWaypoint);
 
-        routeStartWaypoint.AddReference();
+        if (routeStartWaypoint != null)
+            routeStartWaypoint.AddReference();
     }
 
     private Waypoint FindNearbyWaypoint(float threshold)
     {
+        return FindNearbyWaypoint(transform.position, threshold);
+    }
+
+    private Waypoint FindNearbyWaypoint(Vector3 position, float threshold)
+    {
         GameObject[] waypointObjects = GameObject.FindGameObjectsWithTag("Waypoint");
         Waypoint closestWaypoint = null;
         float closestDistanceSquared = threshold * threshold;
-        Vector3 spawnerPosition = transform.position;
 
         foreach (GameObject waypointObject in waypointObjects)
         {
@@ -172,7 +203,7 @@ public class EnemySpawner : LevelElement
             if (waypoint == null)
                 continue;
 
-            float distanceSquared = (waypoint.transform.position - spawnerPosition).sqrMagnitude;
+            float distanceSquared = (waypoint.transform.position - position).sqrMagnitude;
             if (distanceSquared < closestDistanceSquared)
             {
                 closestWaypoint = waypoint;
@@ -181,6 +212,21 @@ public class EnemySpawner : LevelElement
         }
 
         return closestWaypoint;
+    }
+
+    private bool WouldCreateCycle(Waypoint source, Waypoint target)
+    {
+        HashSet<Waypoint> visited = new HashSet<Waypoint>();
+        Waypoint waypoint = target;
+        while (waypoint != null && visited.Add(waypoint))
+        {
+            if (waypoint == source)
+                return true;
+
+            waypoint = waypoint.NextWaypoint;
+        }
+
+        return waypoint != null;
     }
 
     private List<Vector3> GetWalkablePositions(GridManager grid)

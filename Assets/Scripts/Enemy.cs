@@ -167,7 +167,7 @@ public class Enemy2D : MonoBehaviour
                 rb.linearVelocity.x
             ) * Mathf.Rad2Deg - 90f;
 
-            float maxStep = 20f;
+            float maxStep = 10f;
 
             float nextAngle = Mathf.MoveTowardsAngle(
                 rb.rotation, targetAngle, maxStep

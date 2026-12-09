@@ -39,7 +39,7 @@ public class Waypoint : MonoBehaviour
     {
         if (isBeingRemoved)
         {
-            Debug.LogError($"Cannot reference waypoint {name} because it is being removed.", this);
+            Debug.LogWarning($"Cannot reference waypoint {name} because it is being removed.", this);
             return;
         }
 
