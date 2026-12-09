@@ -24410,9 +24410,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   acceleration: 1
-  terminalVelocity: 5
+  maxSpeed: 3
   friction: 1
   walkSound: {fileID: 8300000, guid: 5c03f3505375942d3aa7c4c3575116de, type: 3}
+  terminalVelocity: 0
   currentDirection: {x: 0, y: 0}
 --- !u!50 &1865965758
 Rigidbody2D:

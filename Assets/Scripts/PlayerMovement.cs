@@ -4,9 +4,10 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
 	public static PlayerMovement instance;
-	[SerializeField] private float acceleration, terminalVelocity, friction;
+	[SerializeField] private float acceleration, maxSpeed, friction;
 	[SerializeField] private AudioClip walkSound;
 	private float moveSpeed = 0;
+	[SerializeField] private float terminalVelocity;
 	private Rigidbody2D rigidBody;
 	private PlayerInput input;
 	private InputAction moveAction;
@@ -75,5 +76,10 @@ public class PlayerMovement : MonoBehaviour
         {
             stepTimer = 0.1f;
         }
+	}
+
+	public void scaleSpeed(float scale)
+	{
+		terminalVelocity = maxSpeed * scale;
 	}
 }

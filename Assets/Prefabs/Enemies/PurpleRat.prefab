@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 3
-  moveSpeed: 1
+  moveSpeed: 2
   towerDetectionArea: {fileID: 0}
   isAggroOnTowers: 0
   hurtParticle: {fileID: 3811887069733294684, guid: 733daff17b46042ed9e46bf5f4cb1ac3, type: 3}

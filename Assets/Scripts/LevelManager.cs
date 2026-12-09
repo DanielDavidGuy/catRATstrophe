@@ -15,7 +15,7 @@ public class LevelManager : MonoBehaviour
     private float lastEnemySpawnTime, lastResourceSpawnTime;
     private Dictionary<int, List<EnemySpawner>> spawnersByScore = new Dictionary<int, List<EnemySpawner>>();
     private Dictionary<int, List<Resource>> resourcesByScore = new Dictionary<int, List<Resource>>();
-    private int currentScore = 1;
+    public int currentScore = 1;
 
     void Start()
     {
@@ -28,8 +28,9 @@ public class LevelManager : MonoBehaviour
     {
         gameTime = Time.time - initialTime;
         currentScore = calculateCurrentScore();
-        if (gameTime - lastEnemySpawnTime > enemySpawnTime) spawnStuff<EnemySpawner>(spawnersByScore, ref lastEnemySpawnTime, true, true);
-        if (gameTime - lastResourceSpawnTime > resourceSpawnTime) spawnStuff<Resource>(resourcesByScore, ref lastResourceSpawnTime, false);
+        PlayerMovement.instance.scaleSpeed(1 + gameTime * 0.005f);
+        if (gameTime - lastEnemySpawnTime > enemySpawnTime) spawnStuff<EnemySpawner>(spawnersByScore, ref lastEnemySpawnTime, true, 10, true);
+        if (gameTime - lastResourceSpawnTime > resourceSpawnTime) spawnStuff<Resource>(resourcesByScore, ref lastResourceSpawnTime, false, 3);
     }
 
     void GroupDictionary<T>(Dictionary<T, int> reference, Dictionary<int, List<T>> output)
@@ -72,10 +73,11 @@ public class LevelManager : MonoBehaviour
         return validWeights[UnityEngine.Random.Range(0, length)];
     }
 
-    void spawnStuff<T>(Dictionary<int, List<T>> scoreDict, ref float lastSpawnTime, bool useWRand, bool onBoundary=false) where T : LevelElement
+    void spawnStuff<T>(Dictionary<int, List<T>> scoreDict, ref float lastSpawnTime, bool useWRand, int maxSpawns, bool onBoundary=false) where T : LevelElement
     {
         int pointsSpawned = 0;
-        while (pointsSpawned < currentScore) {
+        int spawns = 0;
+        while (pointsSpawned < currentScore && spawns < maxSpawns) {
             int scoreToSpawn = useWRand
                 ? GetWRandPoints(scoreDict.Keys.ToArray(), currentScore - pointsSpawned)
                 : GetRandPoints(scoreDict.Keys.ToArray(), currentScore - pointsSpawned);
@@ -83,12 +85,20 @@ public class LevelManager : MonoBehaviour
             T randomToSpawn = options[UnityEngine.Random.Range(0, options.Count)];
             randomSpawner.SpawnRandom(randomToSpawn, onBoundary);
             pointsSpawned += scoreToSpawn;
+            spawns++;
         }
         lastSpawnTime = gameTime;
     }
 
     int calculateCurrentScore()
     {
-        return (int) Math.Pow(2f, Math.Floor(gameTime / 30));
+        float maxScore = Mathf.Pow(2f, gameTime / 30f);
+
+        float phase = 2f * Mathf.PI / 0.1f * 
+                    Mathf.Log(1f + 0.1f * gameTime / 10f);
+
+        float oscillation = 0.5f + 0.5f * Mathf.Sin(phase);
+
+        return (int)Math.Ceiling(maxScore * oscillation);
     }
 }
