@@ -8,6 +8,7 @@ public class TowerSelectorPopup : MonoBehaviour
     [SerializeField] protected TMP_Text towerName;
     [SerializeField] protected TMP_Text description;
     [SerializeField] protected Dictionary<TowerStat, Bar> bars;
+    [SerializeField] protected Dictionary<Material, TMP_Text> costs;
     [SerializeField] protected float popupDuration;
     [SerializeField] protected float popupFadeTime;
     protected CanvasGroup canvasGroup;
@@ -25,6 +26,8 @@ public class TowerSelectorPopup : MonoBehaviour
         description.text = towerSlot.towerDescription;
         foreach (KeyValuePair<TowerStat, Bar> bar in bars)
             setupBar(bar.Key, bar.Value, towerSlot);
+        foreach (KeyValuePair<Material, TMP_Text> cost in costs)
+            setupCost(cost.Key, cost.Value, towerSlot);
 
         if (coroutine != null) StopCoroutine(coroutine);
         coroutine = StartCoroutine(showAndFade());
@@ -51,5 +54,12 @@ public class TowerSelectorPopup : MonoBehaviour
         float towerStat = towerSlot.towerStats[stat];
         bar.SetTitle(stat.ToString() + ": " + towerStat);
         bar.SetFillPercentage(towerStat / TowerSlot.maxStat[stat]);
+    }
+
+    public void setupCost(Material material, TMP_Text textToSet, TowerSlot towerSlot)
+    {
+        int towerMaterial = 0;
+        if (towerSlot.towerCost.ContainsKey(material)) towerMaterial = towerSlot.towerCost[material];
+        textToSet.text = towerMaterial.ToString();
     }
 }

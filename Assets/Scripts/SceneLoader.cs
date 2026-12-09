@@ -6,7 +6,7 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] protected AudioSource backgroundMusic;
     public void LoadScene(string sceneName)
     {
-        GameManager.instance.TransitionTo(sceneName);
+        GameManager.instance.TransitionTo(sceneName, false);
         StartCoroutine(FadeMusic(0f, 0.3f));
     }
 

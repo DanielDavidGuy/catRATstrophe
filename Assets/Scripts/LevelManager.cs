@@ -30,7 +30,7 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         initialTime = Time.time;
-        gameOn = true;
+        Time.timeScale = 0f;
         GroupDictionary<EnemySpawner>(spawnerReference, spawnersByScore);
         GroupDictionary<Resource>(resourceReference, resourcesByScore);
     }
@@ -124,7 +124,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1f);
         FoodBowl.instance.Explode();
         yield return new WaitForSecondsRealtime(2f);
-        GameManager.instance.TransitionTo("TitleScreen");
+        GameManager.instance.TransitionTo("TitleScreen", true);
     }
 
     public IEnumerator ZoomIn(float targetSize, float smoothTime)

@@ -18,17 +18,17 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void TransitionTo(string sceneName)
+    public void TransitionTo(string sceneName, bool resetTimeScale)
     {
-        StartCoroutine(TransitionCoroutine(sceneName));
+        StartCoroutine(TransitionCoroutine(sceneName, resetTimeScale));
     }
 
-    protected IEnumerator TransitionCoroutine(string sceneName)
+    protected IEnumerator TransitionCoroutine(string sceneName, bool resetTimeScale)
     {
         yield return PersistentUI.instance.FadeScreen(1f, 0.3f);
         yield return new WaitForSecondsRealtime(1f);
         SceneManager.LoadScene(sceneName);
-        Time.timeScale = 1f;
+        if (resetTimeScale) Time.timeScale = 1f;
         yield return PersistentUI.instance.FadeScreen(0f, 0.3f);
     }
 }
