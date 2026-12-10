@@ -69,20 +69,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
+      propertyPath: particlePrefab
+      value: 
+      objectReference: {fileID: 3811887069733294684, guid: 2e1c58e185b274990830f8f834a6aefb, type: 3}
+    - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.a
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.b
-      value: 0.12156863
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.g
-      value: 0.22352941
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: particleColor.r
-      value: 0.9607843
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5450503897857482535, guid: 8022f57f53ac34e9380ff1b6c7d6dc6a, type: 3}
       propertyPath: placeParticleColor.a

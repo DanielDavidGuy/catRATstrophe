@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class TowerSelectorPopup : MonoBehaviour
 {
+    [SerializeField] protected CanvasGroup initialPopup;
     [SerializeField] protected TMP_Text towerName;
     [SerializeField] protected TMP_Text description;
     [SerializeField] protected Dictionary<TowerStat, Bar> bars;
@@ -22,6 +23,7 @@ public class TowerSelectorPopup : MonoBehaviour
 
     public void showPopup(TowerSlot towerSlot)
     {
+        initialPopup.alpha = 0f;
         towerName.text = towerSlot.towerName;
         description.text = towerSlot.towerDescription;
         foreach (KeyValuePair<TowerStat, Bar> bar in bars)
