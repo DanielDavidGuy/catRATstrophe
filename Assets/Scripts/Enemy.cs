@@ -275,6 +275,7 @@ public class Enemy2D : MonoBehaviour
     public void Die()
     {
         ParticleHelper.playParticle(deathParticle, transform.position, particleColor);
+        LevelManager.instance.ratsKilled++;
         Destroy(gameObject);
     }
 

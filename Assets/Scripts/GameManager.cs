@@ -1,10 +1,13 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+    public List<float> times;
+    public List<int> scores;
 
     void Awake()
     {
@@ -16,6 +19,9 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
+
+        times = new List<float>();
+        scores = new List<int>();
     }
 
     public void TransitionTo(string sceneName, bool resetTimeScale)
@@ -30,5 +36,23 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(sceneName);
         if (resetTimeScale) Time.timeScale = 1f;
         yield return PersistentUI.instance.FadeScreen(0f, 0.3f);
+    }
+
+    public void recordCurrentScore(float time, int score)
+    {
+        times.Add(time);
+        scores.Add(score);
+    }
+
+    public float getLastTime()
+    {
+        if (times.Count == 0) return 0;
+        return times[times.Count];
+    }
+
+    public int getLastScore()
+    {
+        if (scores.Count == 0) return 0;
+        return scores[scores.Count];
     }
 }

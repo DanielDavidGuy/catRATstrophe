@@ -69,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
             stepTimer -= Time.deltaTime;
             if (stepTimer <= 0f)
             {
-        	AudioHelper.PlaySoundWithRandomizedPitch(walkSound, 0.7f, 0.9f);
+        	AudioManager.instance.PlaySound(walkSound, 0.7f, 0.9f);
                 stepTimer = 0.3f;
             }
         }

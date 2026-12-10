@@ -22,6 +22,7 @@ public class LevelManager : MonoBehaviour
     private Dictionary<int, List<EnemySpawner>> spawnersByScore = new Dictionary<int, List<EnemySpawner>>();
     private Dictionary<int, List<Resource>> resourcesByScore = new Dictionary<int, List<Resource>>();
     public int currentScore = 1;
+    public int ratsKilled = 0;
     public static bool gameOn;
 
     void Awake()
@@ -102,7 +103,7 @@ public class LevelManager : MonoBehaviour
             spawns++;
         }
         lastSpawnTime = gameTime;
-        AudioHelper.PlaySoundWithRandomizedPitch(spawnClip, 0.8f, 1.2f);
+        AudioManager.instance.PlaySound(spawnClip, 0.8f, 1.2f);
     }
 
     int calculateCurrentScore()
@@ -128,6 +129,7 @@ public class LevelManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1f);
         FoodBowl.instance.Explode();
         yield return new WaitForSecondsRealtime(2f);
+        GameManager.instance.recordCurrentScore(gameTime, ratsKilled);
         GameManager.instance.TransitionTo("TitleScreen", true);
     }
 

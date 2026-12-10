@@ -101,7 +101,7 @@ public class Tower : LevelElement {
 			newBullet.setTarget("Enemy",thisShootDirection,shootForce);
 			newBullet.setDamage(damage);
 		}
-		AudioHelper.PlaySoundWithRandomizedPitch(shootClip, 0.6f, 1.4f);
+		AudioManager.instance.PlaySound(shootClip, 0.6f, 1.4f);
 		canShoot = false;
 		yield return new WaitForSeconds(reloadTime);
 		canShoot = true;
@@ -123,7 +123,7 @@ public class Tower : LevelElement {
 		offHover();
 		occupiedTile.setElement(null);
 		occupiedTile = targetTile;
-		AudioHelper.PlaySoundWithRandomizedPitch(pushClip, 0.8f, 1.2f);
+		AudioManager.instance.PlaySound(pushClip, 0.8f, 1.2f);
 	}
 
 	protected IEnumerator MoveTo(Vector3 target, float timeToMove)
@@ -146,7 +146,7 @@ public class Tower : LevelElement {
 
 	public void Scrap()
 	{
-		AudioHelper.PlaySoundWithRandomizedPitch(scrapClip, 0.8f, 1.2f);
+		AudioManager.instance.PlaySound(scrapClip, 0.8f, 1.2f);
 		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
 		foreach (KeyValuePair<Material, int> materialCost in getCost())
             Inventory.inventory[materialCost.Key] += Mathf.FloorToInt(materialCost.Value * 50f * 0.01f);

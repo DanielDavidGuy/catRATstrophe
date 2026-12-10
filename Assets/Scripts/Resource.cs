@@ -25,7 +25,7 @@ public class Resource : LevelElement {
     {
 		Inventory.inventory[material] += materialPerHit;
         ParticleHelper.playParticle(particlePrefab, transform.position, particleColor);
-        AudioHelper.PlaySoundWithRandomizedPitch(hitSound, 0.7f, 0.9f);
+        AudioManager.instance.PlaySound(hitSound, 0.7f, 0.9f);
         if (--materialsLeft <= 0) occupiedTile.destroyElement();
     }
 }
