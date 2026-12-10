@@ -111,6 +111,14 @@ MonoBehaviour:
   placeParticleColor: {r: 0.6603774, g: 0.3797689, b: 0.15886435, a: 1}
   enemyPrefab: {fileID: 0}
   waypointPrefab: {fileID: 228826519203029263, guid: e53f47f3baa48bd4bb380f7aa0e4a678, type: 3}
+  pathStraightSprite: {fileID: 21300000, guid: 6d4877ce8cc5742468836b33d24ed488, type: 3}
+  pathDiagonalSprite: {fileID: 21300000, guid: 3e61abe9cb2959f4a9d8f9231046672d, type: 3}
+  pathWidth: 0.4
+  pathAlpha: 0.5
+  pathRevealFadeDuration: 0.3
+  pathFadeDelay: 2
+  pathFadeDuration: 1.5
+  pathFadeStagger: 0.25
   spawnTime: 4
   spawnTimeVariance: 2
   lifetime: 30

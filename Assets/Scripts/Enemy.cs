@@ -17,6 +17,7 @@ public class Enemy2D : MonoBehaviour
     [SerializeField] private List<TargetEntry> targets = new List<TargetEntry>();
     private List<Vector3> path;
     private int currentPathIndex;
+    private List<PathSegmentVisual> pioneerPathVisuals;
     [SerializeField] private float targetThreshold = 0.5f;
     private GridManager grid;
     private Vector3Int lastTargetCell;
@@ -98,6 +99,11 @@ public class Enemy2D : MonoBehaviour
         RecalculatePath();
     }
 
+    public void SetPioneerPathVisuals(List<PathSegmentVisual> pathVisuals)
+    {
+        pioneerPathVisuals = pathVisuals;
+    }
+
     public void setDirection(Vector3 dir)
     {
         transform.up = dir;
@@ -105,6 +111,15 @@ public class Enemy2D : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (pioneerPathVisuals != null)
+        {
+            foreach (PathSegmentVisual pathVisual in pioneerPathVisuals)
+            {
+                if (pathVisual != null)
+                    pathVisual.UpdateReveal(transform.position, Time.fixedDeltaTime);
+            }
+        }
+
         if (isAggroOnTowers && towerDetectionArea != null)
             TargetClosestTower();
 
