@@ -7,6 +7,6 @@ public class KillCount : MonoBehaviour
     [SerializeField] TMP_Text killCountText;
 
     void Update() {
-        killCountText.text = LevelManager.instance.ratsKilled.ToString();
+        killCountText.text = LevelManager.instance.ratsKilled.ToString() + " Slain";
     }
 }
