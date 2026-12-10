@@ -47,12 +47,12 @@ public class GameManager : MonoBehaviour
     public float getLastTime()
     {
         if (times.Count == 0) return 0;
-        return times[times.Count];
+        return times[times.Count - 1];
     }
 
     public int getLastScore()
     {
         if (scores.Count == 0) return 0;
-        return scores[scores.Count];
+        return scores[scores.Count - 1];
     }
 }

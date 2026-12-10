@@ -48,7 +48,7 @@ public class FoodBowl : MonoBehaviour
 
     public void Explode()
     {
-        ParticleSystem particle = ParticleHelper.playParticle(explodeParticle, transform.position, particleColor);
+        ParticleSystem particle = ParticleManager.instance.PlayParticle(explodeParticle, transform.position, particleColor);
         var main = particle.main;
         main.useUnscaledTime = true;
         particle.Play();

@@ -147,7 +147,7 @@ public class Tower : LevelElement {
 	public void Scrap()
 	{
 		AudioManager.instance.PlaySound(scrapClip, 0.8f, 1.2f);
-		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
+		ParticleManager.instance.PlayParticle(hitParticlePrefab, transform.position, hitParticleColor);
 		foreach (KeyValuePair<Material, int> materialCost in getCost())
             Inventory.inventory[materialCost.Key] += Mathf.FloorToInt(materialCost.Value * 50f * 0.01f);
 		occupiedTile.destroyElement();
@@ -165,7 +165,7 @@ public class Tower : LevelElement {
 
     public void takeDamage()
     {
-		ParticleHelper.playParticle(hitParticlePrefab, transform.position, hitParticleColor);
+		ParticleManager.instance.PlayParticle(hitParticlePrefab, transform.position, hitParticleColor);
         if (--health <= 0) Die();
     }
 

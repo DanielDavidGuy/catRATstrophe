@@ -24,7 +24,7 @@ public class Resource : LevelElement {
     public void mine()
     {
 		Inventory.inventory[material] += materialPerHit;
-        ParticleHelper.playParticle(particlePrefab, transform.position, particleColor);
+        ParticleManager.instance.PlayParticle(particlePrefab, transform.position, particleColor);
         AudioManager.instance.PlaySound(hitSound, 0.7f, 0.9f);
         if (--materialsLeft <= 0) occupiedTile.destroyElement();
     }

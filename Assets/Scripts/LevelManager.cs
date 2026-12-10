@@ -130,7 +130,7 @@ public class LevelManager : MonoBehaviour
         FoodBowl.instance.Explode();
         yield return new WaitForSecondsRealtime(2f);
         GameManager.instance.recordCurrentScore(gameTime, ratsKilled);
-        GameManager.instance.TransitionTo("TitleScreen", true);
+        GameManager.instance.TransitionTo("EndScreen", true);
     }
 
     public IEnumerator ZoomIn(float targetSize, float smoothTime)

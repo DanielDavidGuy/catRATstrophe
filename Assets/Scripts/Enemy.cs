@@ -269,12 +269,12 @@ public class Enemy2D : MonoBehaviour
     {
         currentHealth -= damageAmount;
         if (currentHealth <= 0) Die();
-        else ParticleHelper.playParticle(hurtParticle, transform.position, particleColor);
+        else ParticleManager.instance.PlayParticle(hurtParticle, transform.position, particleColor);
     }
 
     public void Die()
     {
-        ParticleHelper.playParticle(deathParticle, transform.position, particleColor);
+        ParticleManager.instance.PlayParticle(deathParticle, transform.position, particleColor);
         LevelManager.instance.ratsKilled++;
         Destroy(gameObject);
     }
