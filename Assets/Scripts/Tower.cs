@@ -149,7 +149,7 @@ public class Tower : LevelElement {
 		AudioManager.instance.PlaySound(scrapClip, 0.8f, 1.2f);
 		ParticleManager.instance.PlayParticle(hitParticlePrefab, transform.position, hitParticleColor);
 		foreach (KeyValuePair<Material, int> materialCost in getCost())
-            Inventory.inventory[materialCost.Key] += Mathf.FloorToInt(materialCost.Value * 50f * 0.01f);
+            Inventory.inventory[materialCost.Key] += Mathf.CeilToInt(materialCost.Value * 50f * 0.01f);
 		occupiedTile.destroyElement();
 	}
 
