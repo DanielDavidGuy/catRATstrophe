@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1183889638755870897, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_Name
-      value: NailSpread
+      value: NailShooter
       objectReference: {fileID: 0}
     - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -58,104 +58,48 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: towerName
-      value: Nail Shooter 2???
+      value: Nail Gun
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: reloadTime
-      value: 0.6666667
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: description
-      value: Shoots in eight directions around itself
+      value: Rapidly shoots nails at its target
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: bulletPrefab
       value: 
       objectReference: {fileID: 8300910519116636012, guid: 303f371430c78f64598111f849d1fa87, type: 3}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: cost.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: hitParticleColor.b
-      value: 0.7411765
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: hitParticleColor.g
-      value: 0.7882353
+      value: 0.627451
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: hitParticleColor.r
-      value: 0.015686275
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: placeParticleColor.b
-      value: 0.7411765
+      value: 0.21176471
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: placeParticleColor.g
-      value: 0.78431374
+      value: 0.6313726
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: placeParticleColor.r
-      value: 0
+      value: 0.21568628
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[0].key
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: cost.Array.data[1].key
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: cost.Array.data[0].value
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: cost.Array.data[1].value
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: shootingAngles.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[0]'
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[1]'
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[2]'
-      value: 135
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[3]'
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[4]'
-      value: 225
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[5]'
-      value: 270
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[6]'
-      value: 315
-      objectReference: {fileID: 0}
-    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
-      propertyPath: 'shootingAngles.Array.data[7]'
-      value: 315
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7650282738049873098, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: b1c6dce0560c3e04a8b0e478f6bd60a5, type: 3}
+      objectReference: {fileID: 21300000, guid: 322e9b7be97054f4088ab09bf65a84e1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
