@@ -6,9 +6,19 @@ public class EnemySpawner : LevelElement
 {
     [SerializeField] private Enemy2D enemyPrefab;
     [SerializeField] private Waypoint waypointPrefab;
+    [SerializeField] private Sprite pathStraightSprite;
+    [SerializeField] private Sprite pathDiagonalSprite;
+    [SerializeField] private float pathWidth = 0.4f;
+    [SerializeField, Range(0f, 1.0f)] private float pathAlpha = 0.5f;
+    [SerializeField] private float pathRevealFadeDuration = 0.3f;
+    [SerializeField] private float pathFadeDelay = 2f;
+    [SerializeField] private float pathFadeDuration = 1.5f;
+    [SerializeField] private float pathFadeStagger = 0.25f;
     [SerializeField] private float spawnTime, spawnTimeVariance, lifetime;
     [SerializeField] private bool canSpawn;
     private Waypoint routeStartWaypoint;
+    private PathSegmentVisual spawnerPathVisual;
+    private bool routeVisualsCreated;
     
     void Start()
     {
@@ -41,6 +51,11 @@ public class EnemySpawner : LevelElement
         newEnemy.PushTarget(baseObject);
         for (int i = waypoints.Count - 1; i >= 0; i--)
             newEnemy.PushTarget(waypoints[i].gameObject);
+
+        bool isPioneer = !routeVisualsCreated;
+        EnsurePathVisuals(waypoints, baseObject);
+        if (isPioneer)
+            newEnemy.SetPioneerPathVisuals(GetPathVisuals(waypoints));
 
         yield return new WaitForSeconds(nextSpawnTime);
         canSpawn = true;
@@ -87,6 +102,95 @@ public class EnemySpawner : LevelElement
         }
 
         return true;
+    }
+
+    private void EnsurePathVisuals(List<Waypoint> waypoints, GameObject baseObject)
+    {
+        if (pathStraightSprite == null || pathDiagonalSprite == null)
+        {
+            Debug.LogError("Both path sprites must be assigned.", this);
+            return;
+        }
+
+        Pathfinder pathfinder = FindAnyObjectByType<Pathfinder>();
+        if (pathfinder == null)
+        {
+            Debug.LogError("No Pathfinder was found while creating route visuals.", this);
+            return;
+        }
+
+        int sortingLayerId = SortingLayer.NameToID("Tiles");
+        int sortingOrder = 1;
+
+        if (!routeVisualsCreated)
+        {
+            Vector3 firstTarget = waypoints.Count > 0
+                ? waypoints[0].transform.position
+                : baseObject.transform.position;
+            List<Vector3> path = pathfinder.FindPath(transform.position, firstTarget);
+            if (path == null)
+            {
+                Debug.LogWarning("No path found for the spawner route visual.", this);
+                routeVisualsCreated = true;
+                return;
+            }
+
+            spawnerPathVisual = PathSegmentVisual.Create(
+                path,
+                pathStraightSprite,
+                pathDiagonalSprite,
+                pathWidth,
+                sortingLayerId,
+                sortingOrder,
+                pathAlpha,
+                pathRevealFadeDuration);
+            if (spawnerPathVisual != null && waypoints.Count > 0)
+                spawnerPathVisual.SetDestinationWaypoint(waypoints[0]);
+            routeVisualsCreated = true;
+        }
+
+        for (int i = 0; i < waypoints.Count; i++)
+        {
+            Vector3 endPosition = i + 1 < waypoints.Count
+                ? waypoints[i + 1].transform.position
+                : baseObject.transform.position;
+            List<Vector3> path = pathfinder.FindPath(waypoints[i].transform.position, endPosition);
+            if (path == null)
+            {
+                Debug.LogWarning($"No path found for waypoint route visual from {waypoints[i].name}.", waypoints[i]);
+                continue;
+            }
+
+            waypoints[i].EnsurePathVisual(
+                path,
+                endPosition,
+                i + 1 < waypoints.Count ? waypoints[i + 1] : null,
+                pathStraightSprite,
+                pathDiagonalSprite,
+                pathWidth,
+                sortingLayerId,
+                sortingOrder,
+                pathAlpha,
+                pathRevealFadeDuration,
+                pathFadeDelay,
+                pathFadeDuration,
+                pathFadeStagger);
+        }
+    }
+
+    private List<PathSegmentVisual> GetPathVisuals(List<Waypoint> waypoints)
+    {
+        List<PathSegmentVisual> visuals = new List<PathSegmentVisual>(waypoints.Count + 1);
+        if (spawnerPathVisual != null)
+            visuals.Add(spawnerPathVisual);
+
+        foreach (Waypoint waypoint in waypoints)
+        {
+            if (waypoint.PathVisual != null)
+                visuals.Add(waypoint.PathVisual);
+        }
+
+        return visuals;
     }
 
     private void CreateRoute()
@@ -278,9 +382,18 @@ public class EnemySpawner : LevelElement
 
     private void OnDestroy()
     {
+        if (spawnerPathVisual != null)
+        {
+            spawnerPathVisual.FadeAfterDelay(pathFadeDelay, pathFadeDuration);
+            spawnerPathVisual = null;
+        }
+
         if (routeStartWaypoint != null)
         {
-            routeStartWaypoint.ReleaseReference();
+            routeStartWaypoint.ReleaseReference(
+                pathFadeDelay + pathFadeDuration + pathFadeStagger,
+                pathFadeDuration,
+                pathFadeStagger);
             routeStartWaypoint = null;
         }
     }

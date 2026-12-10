@@ -1,2 +1,18 @@
 fileFormatVersion: 2
 guid: fdb5bb504c3903840bbd58e2bec0a303
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - occupiedTile: {instanceID: 0}
+  - popupText: {instanceID: 0}
+  - placeParticlePrefab: {instanceID: 0}
+  - enemyPrefab: {instanceID: 0}
+  - waypointPrefab: {instanceID: 0}
+  - pathStraightSprite: {fileID: 21300000, guid: 6d4877ce8cc5742468836b33d24ed488, type: 3}
+  - pathDiagonalSprite: {fileID: 21300000, guid: 3e61abe9cb2959f4a9d8f9231046672d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
