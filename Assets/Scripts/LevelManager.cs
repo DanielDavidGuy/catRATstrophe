@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] Dictionary<Resource, int> resourceReference;
     [SerializeField] protected float enemySpawnTime, resourceSpawnTime;
     [SerializeField] protected AudioSource backgroundMusic;
-    [SerializeField] protected RawImage screenCover;
+    [SerializeField] protected TMP_Text timer;
     private float lastEnemySpawnTime, lastResourceSpawnTime;
     private Dictionary<int, List<EnemySpawner>> spawnersByScore = new Dictionary<int, List<EnemySpawner>>();
     private Dictionary<int, List<Resource>> resourcesByScore = new Dictionary<int, List<Resource>>();
@@ -38,6 +39,7 @@ public class LevelManager : MonoBehaviour
     void FixedUpdate()
     {
         gameTime = Time.time - initialTime;
+        timer.text = FormatTime(gameTime);
         currentScore = calculateCurrentScore();
         PlayerMovement.instance.scaleSpeed(1 + gameTime * 0.005f);
         if (gameTime - lastEnemySpawnTime > enemySpawnTime) spawnStuff<EnemySpawner>(spawnersByScore, ref lastEnemySpawnTime, true, 10, true);
@@ -165,5 +167,14 @@ public class LevelManager : MonoBehaviour
         }
 
         backgroundMusic.volume = targetVolume;
+    }
+
+    string FormatTime(float timeInSeconds)
+    {
+        int minutes = Mathf.FloorToInt(timeInSeconds / 60f);
+        int seconds = Mathf.FloorToInt(timeInSeconds % 60f);
+        
+        // Outputs "00:00"
+        return string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 }
