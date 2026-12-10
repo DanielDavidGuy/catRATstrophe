@@ -17,6 +17,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] protected float enemySpawnTime, resourceSpawnTime;
     [SerializeField] protected AudioSource backgroundMusic;
     [SerializeField] protected TMP_Text timer;
+    [SerializeField] protected AudioClip spawnClip;
     private float lastEnemySpawnTime, lastResourceSpawnTime;
     private Dictionary<int, List<EnemySpawner>> spawnersByScore = new Dictionary<int, List<EnemySpawner>>();
     private Dictionary<int, List<Resource>> resourcesByScore = new Dictionary<int, List<Resource>>();
@@ -101,6 +102,7 @@ public class LevelManager : MonoBehaviour
             spawns++;
         }
         lastSpawnTime = gameTime;
+        AudioHelper.PlaySoundWithRandomizedPitch(spawnClip, 0.8f, 1.2f);
     }
 
     int calculateCurrentScore()

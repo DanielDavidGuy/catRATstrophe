@@ -77,6 +77,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 5533b687310fc4153aced81de7fb8b07, type: 3}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: towerName
       value: Yarn Cannon
       objectReference: {fileID: 0}

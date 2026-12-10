@@ -7,6 +7,7 @@ public class FoodBowl : MonoBehaviour
     [SerializeField] public int startingHealth;
     [SerializeField] public HealthCarpet healthCarpet;
     [SerializeField] public ParticleSystem explodeParticle;
+    [SerializeField] protected AudioClip explosionClip;
     [SerializeField] public Color particleColor;
     protected SpriteRenderer spriteRenderer;
     public int health;
@@ -51,5 +52,6 @@ public class FoodBowl : MonoBehaviour
         main.useUnscaledTime = true;
         particle.Play();
         spriteRenderer.enabled = false;
+        AudioHelper.PlaySoundWithRandomizedPitch(explosionClip, 1f, 1f);
     }
 }

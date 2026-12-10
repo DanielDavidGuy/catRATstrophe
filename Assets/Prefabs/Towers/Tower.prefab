@@ -196,6 +196,9 @@ MonoBehaviour:
     value: 3
   hitParticlePrefab: {fileID: 3811887069733294684, guid: 0ac782838eeb44acc873e450f799f191, type: 3}
   hitParticleColor: {r: 1, g: 0, b: 0, a: 1}
+  shootClip: {fileID: 0}
+  scrapClip: {fileID: 8300000, guid: e2aaa830f07f446a1a5ed55c35966bf9, type: 3}
+  pushClip: {fileID: 8300000, guid: fded33b0da2774b348228d2431ac2810, type: 3}
 --- !u!50 &2474025088226645393
 Rigidbody2D:
   serializedVersion: 5

@@ -54,6 +54,6 @@ public class TowerPlacer : MonoBehaviour
         tile.placeElement(tower).onHover();
         foreach (KeyValuePair<Material, int> cost in tower.getCost())
             Inventory.inventory[cost.Key] -= cost.Value;
-        AudioHelper.PlaySoundWithRandomizedPitch(audioSource, placeSound, 0.9f, 1.1f);
+        AudioHelper.PlaySoundWithRandomizedPitch(placeSound, 0.9f, 1.1f);
     }
 }

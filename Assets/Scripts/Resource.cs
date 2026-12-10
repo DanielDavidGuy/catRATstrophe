@@ -10,12 +10,10 @@ public class Resource : LevelElement {
     [SerializeField] protected AudioClip hitSound;
     // [SerializeField] private float refreshTime;
     private int materialsLeft;
-    protected AudioSource audioSource;
 
     void Start()
     {
         materialsLeft = capacity;
-        audioSource = GetComponent<AudioSource>();
     }
 
     public override void onMine()
@@ -27,7 +25,7 @@ public class Resource : LevelElement {
     {
 		Inventory.inventory[material] += materialPerHit;
         ParticleHelper.playParticle(particlePrefab, transform.position, particleColor);
-        AudioHelper.PlaySoundWithRandomizedPitch(audioSource, hitSound, 0.7f, 0.9f);
+        AudioHelper.PlaySoundWithRandomizedPitch(hitSound, 0.7f, 0.9f);
         if (--materialsLeft <= 0) occupiedTile.destroyElement();
     }
 }

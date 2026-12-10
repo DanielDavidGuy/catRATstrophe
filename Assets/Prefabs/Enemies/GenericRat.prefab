@@ -219,6 +219,7 @@ MonoBehaviour:
   hurtParticle: {fileID: 3811887069733294684, guid: 733daff17b46042ed9e46bf5f4cb1ac3, type: 3}
   deathParticle: {fileID: 3811887069733294684, guid: 0ac782838eeb44acc873e450f799f191, type: 3}
   particleColor: {r: 1, g: 1, b: 1, a: 0.5019608}
+  hurtClip: {fileID: 8300000, guid: 02fe58b4ce4ea491aa632a6291aac46f, type: 3}
   targets:
   - type: 0
     tile: {x: 4, y: 2, z: 0}

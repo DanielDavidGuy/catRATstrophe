@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1183889638755870897, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_Name
-      value: NailSpread
+      value: NailShooter
       objectReference: {fileID: 0}
     - target: {fileID: 4874503805549396816, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
+      propertyPath: shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 8657ad23e34f24d8087700233d45f033, type: 3}
     - target: {fileID: 7364313477664605890, guid: c6fd4ab4f85984f328f1dcb680810d0d, type: 3}
       propertyPath: towerName
       value: Nail Shooter

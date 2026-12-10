@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: acde331d093658047bac141c6317ea9b
+guid: e2aaa830f07f446a1a5ed55c35966bf9
 AudioImporter:
   externalObjects: {}
   serializedVersion: 8
@@ -21,10 +21,3 @@ AudioImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 379104
-  packageName: 8-bit SFX & UI Sounds
-  packageVersion: 1.0
-  assetPath: Assets/8-bit SFX & UI Sounds/Grab_Item/9_GrabItem.wav
-  uploadId: 914954
